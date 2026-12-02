@@ -163,3 +163,4 @@ a {
   cursor: pointer;
 }
 .quantum-example { margin: 0 0 1.5rem; } .quantum-example img { width: 100%; height: auto; display: block; } .quantum-example figcaption { margin-top: .6rem; font-size: .9rem; }
+select { max-width: 100%; padding: 9px; font: inherit; color: inherit; background: var(--color-raised); }

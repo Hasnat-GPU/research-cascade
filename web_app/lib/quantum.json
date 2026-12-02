@@ -1,0 +1,1761 @@
+{
+  "nodes": [
+    {
+      "id": "room-temp-quantum",
+      "kind": "problem",
+      "title": "Quantum states don't survive room temperature",
+      "summary": "Coherence, entanglement and nonclassical photon statistics are destroyed by thermal noise, so today's quantum computers, networks and sensors hide inside cryostats near absolute zero - a hard ceiling on scalability, cost and deployment.",
+      "refs": [],
+      "depth": 0,
+      "status": "expanded"
+    },
+    {
+      "id": "qspm",
+      "kind": "solution",
+      "title": "Quantum statistical plasmonic metacrystals (QSPM)",
+      "summary": "Lattices of plasmonic nanoantenna 'meta-atoms' impose allowed and forbidden quantum-statistical bands: multiphoton fields whose statistics fall in allowed bands propagate undistorted, while forbidden ones are suppressed or driven to the nearest accessible statistical state. Band structure is set by meta-atom geometry and arrangement - deterministic, geometry-programmed routing of quantum light at 300 K, manipulating photons instead of electrons.",
+      "refs": [
+        "You, Dawkins, Ferdous, Hasan, Singh, Zhuang, Wilberg, Baum, Bertoni, Hong & Magana-Loaiza (LSU), 'Quantum statistical plasmonic metacrystals', Nature, 15 Jul 2026"
+      ],
+      "depth": 1,
+      "status": "expanded"
+    },
+    {
+      "id": "active-routing-cmos",
+      "kind": "problem",
+      "title": "Passive filter, not an active router - no CMOS path",
+      "summary": "The crystal is a passive statistical gate. A computer or network must dynamically route, switch and store quantum light, and a gold-on-glass chip has no route into standard silicon semiconductor manufacturing.",
+      "refs": [],
+      "depth": 2,
+      "status": "expanded"
+    },
+    {
+      "id": "photon-sources-detectors",
+      "kind": "problem",
+      "title": "Impure sources, noisy detectors",
+      "summary": "The statistical model assumes clean multiphoton input states, but generating and detecting specific photon numbers at room temperature is inefficient and error-prone. The metacrystal is an excellent gatekeeper surrounded by noisy hardware.",
+      "refs": [],
+      "depth": 2,
+      "status": "expanded"
+    },
+    {
+      "id": "plasmonic-loss",
+      "kind": "problem",
+      "title": "Plasmonic loss & attenuation",
+      "summary": "The metacrystal rides on surface plasmon polaritons in gold, which is inherently lossy at 300 K. The source is explicit that the statistical functionality survives this loss - so the open problem is not whether the effect works but how far it reaches: no propagation length, decoherence length or loss budget is reported, and nothing yet says whether the effect can cross a chip, a fiber link or a motherboard.",
+      "refs": [
+        "Quantum statistical plasmonic metacrystals (2026): probabilities for different multiparticle states are preserved despite the inherent losses of the plasmonic crystal - the distance scaling is unreported"
+      ],
+      "depth": 2,
+      "status": "expanded"
+    },
+    {
+      "id": "vibration-sensitivity",
+      "kind": "problem",
+      "title": "Vibration & environmental sensitivity",
+      "summary": "Nanometre-precision slit geometry makes the near-field dynamics hypersensitive to physical disturbance - ambient lab movement and even nearby road construction disrupted the plasmonic waves during testing. Cryogenic instability was traded for mechanical instability; isolation without heavy dampening hardware is unsolved.",
+      "refs": [],
+      "depth": 2,
+      "status": "expanded"
+    },
+    {
+      "id": "2d-quantum-emitters",
+      "kind": "solution",
+      "title": "Quantum emitters in 2D materials",
+      "summary": "Swap lossy bulk metals for atomically thin hosts: TMD (WSe2) and hBN single-photon emitters paired with dielectric metasurfaces sustain near-field quantum transport without the ohmic dissipation of gold films - bright and stable even at room temperature.",
+      "refs": [
+        "Hou et al., 'Engineering Quantum Emitters in 2D Materials', Advanced Optical Materials (2025)",
+        "Ren, Tan & Zhang, J. Semicond. 40, 071903 (2019) - doi:10.1088/1674-4926/40/7/071903",
+        "Chejanovsky et al., Nano Lett. 16, 7037 (2016) - doi:10.1021/acs.nanolett.6b03268"
+      ],
+      "depth": 3,
+      "status": "expanded"
+    },
+    {
+      "id": "active-iqp",
+      "kind": "solution",
+      "title": "Active integrated quantum photonics + CMOS bridging",
+      "summary": "Real-time reconfigurable on-chip components - filters, beam splitters, multiplexers - as a framework for electrically driven quantum circuits that bridge raw quantum light structures with standard CMOS electronics.",
+      "refs": [
+        "T. Dutta et al., 'Advances in integrated quantum photonics for quantum sensing and communication', J. Mater. Chem. C (2025, RSC)"
+      ],
+      "depth": 3,
+      "status": "expanded"
+    },
+    {
+      "id": "exciton-shaping",
+      "kind": "solution",
+      "title": "In-situ exciton wave-function shaping",
+      "summary": "Nanostructured gate electrodes on monolayer MoSe2 electrostatically sculpt exciton wave functions into dots, rings and scalable arrays, with independent spectral tuning of spatially separated dots reaching degeneracy despite material disorder. The demonstrated robustness is to static fabrication disorder; immunity to vibration or drift is not claimed by the source and remains untested.",
+      "refs": [
+        "Hu, Lorchat, Chen et al., 'Quantum control of exciton wave functions in 2D semiconductors', Science Advances 10 (2024) - doi:10.1126/sciadv.adk6369 (NTT PHI Lab / ETH / Stanford / NIMS)"
+      ],
+      "depth": 3,
+      "status": "expanded"
+    },
+    {
+      "id": "platform-search",
+      "kind": "solution",
+      "title": "Integrated-photonic platform search",
+      "summary": "A systematic structural search across silicon, silica, III-V and hybrid platforms for materials that bypass the loss and nonlinearity limits of standard silicon and gold.",
+      "refs": [
+        "Ramakrishnan et al., 'Integrated Photonic Platforms for Quantum Technology: A Review' (2022) - doi:10.1007/s41683-023-00115-1"
+      ],
+      "depth": 3,
+      "status": "expanded"
+    },
+    {
+      "id": "scqd-cbg",
+      "kind": "solution",
+      "title": "Site-controlled QDs in circular Bragg gratings",
+      "summary": "Buried-stressor growth positions self-assembled InGaAs quantum dots deterministically inside circular Bragg grating resonators, marker-free: a 6x6 array at 100% device yield, with 35 of 36 devices inside the radial-offset window where simulated extraction exceeds 20%. The best-aligned device - not the array - reaches (47.1+/-3.8)% extraction, (1.41+/-0.22) GHz linewidth, (99.58+/-0.18)% purity and (81+/-5)% Hong-Ou-Mandel visibility under quasi-resonant excitation.",
+      "refs": [
+        "Gaur et al., 'Scalable Quantum Photonic Platform Based on Site-Controlled Quantum Dots Coupled to Circular Bragg Grating Resonators' (Dec 2025) - arXiv:2512.12300"
+      ],
+      "depth": 3,
+      "status": "expanded"
+    },
+    {
+      "id": "cbg-charge-noise",
+      "kind": "problem",
+      "title": "Charge noise: the 81% HOM ceiling",
+      "summary": "Etching full circular trenches strands the quantum dot on an electrically isolated island - no contacts, so no external field can quiet fluctuating charge traps. Position-dependent charge noise drives exciton dephasing (T2* well below the 2*T1 transform limit), broadens the line to 1.41 GHz and caps two-photon interference at 81%, far short of the >99% optical quantum computing demands.",
+      "refs": [],
+      "depth": 4,
+      "status": "expanded"
+    },
+    {
+      "id": "deterministic-placement",
+      "kind": "problem",
+      "title": "Deterministic emitter placement",
+      "summary": "Emitters arise from stochastic defects, impurities and random strain, so they appear anywhere on the flake. Scalable circuits need emitters on-demand at exact coordinates to couple into waveguides and cavities without degrading crystal quality.",
+      "refs": [
+        "Ren et al. (2019); Moon et al. (2020)"
+      ],
+      "depth": 4,
+      "status": "expanded"
+    },
+    {
+      "id": "deterministic-rt-spe",
+      "kind": "problem",
+      "title": "Deterministic room-temp emitters in waveguides",
+      "summary": "Probabilistic SPDC/four-wave-mixing sources face a fundamental trade-off: raising pump power to boost pair rates raises multiphoton noise and degrades purity. Deterministic single-photon emitters must be integrated into single-mode waveguides without losing brightness or alignment precision.",
+      "refs": [],
+      "depth": 4,
+      "status": "expanded"
+    },
+    {
+      "id": "dielectric-disorder",
+      "kind": "problem",
+      "title": "Dielectric disorder & spectral diffusion",
+      "summary": "Local charge fluctuations, substrate defects and dielectric inhomogeneity in the encapsulating hBN/oxide layers wander and broaden trapped-exciton lines - destroying the photon indistinguishability that coherent interference protocols and multiphoton entanglement require.",
+      "refs": [
+        "Substrate-induced spectral diffusion of hBN emitters on oxide is documented across the hBN SPE literature"
+      ],
+      "depth": 4,
+      "status": "expanded"
+    },
+    {
+      "id": "extraction-efficiency-ceiling",
+      "kind": "problem",
+      "title": "Extraction-efficiency ceiling & substrate leakage",
+      "summary": "47.1% measured extraction vs >80-90% in cQED simulations: a plain CBG radiates symmetrically, so without a bottom reflector nearly half the photons are lost downward into the GaAs substrate, and sub-20 nm radial misalignment scatters the mode across the dielectric rings.",
+      "refs": [],
+      "depth": 4,
+      "status": "expanded"
+    },
+    {
+      "id": "fiber-chip-coupling",
+      "kind": "problem",
+      "title": "Fiber-to-chip coupling loss",
+      "summary": "Mode-field and numerical-aperture mismatch between standard fiber and sub-micron waveguides costs dB-level loss per facet. For single- and entangled-photon states, loss is decoherence - capping secret-key rates, transmission distance and sensor signal-to-noise.",
+      "refs": [],
+      "depth": 4,
+      "status": "expanded"
+    },
+    {
+      "id": "many-body-scaling",
+      "kind": "problem",
+      "title": "Scaling traps to many-body lattices",
+      "summary": "Simulating Bose-Hubbard physics, topological Mott insulators or fractional quantum Hall states of light needs dense 2D lattices with independent control of hopping t and interaction U across hundreds of electrostatic gates - without voltage crosstalk, dielectric breakdown or destructive capacitive coupling.",
+      "refs": [],
+      "depth": 4,
+      "status": "expanded"
+    },
+    {
+      "id": "mesh-calibration-crosstalk",
+      "kind": "problem",
+      "title": "Mesh calibration & thermal crosstalk",
+      "summary": "Programmable meshes of hundreds-to-thousands of Mach-Zehnder interferometers are hypersensitive to temperature, fabrication variance and heater crosstalk: tuning one phase shifter detunes its neighbours, defeating sequential per-element calibration.",
+      "refs": [],
+      "depth": 4,
+      "status": "expanded"
+    },
+    {
+      "id": "photon-blockade",
+      "kind": "problem",
+      "title": "Photon blockade out of reach",
+      "summary": "Single-photon logic needs on-site exciton-exciton repulsion U to exceed both the optical decay rate and the dephasing rate - but neutral direct excitons in MoSe2 recombine within picoseconds, too fast to execute robust low-loss quantum gates before the photon is lost.",
+      "refs": [],
+      "depth": 4,
+      "status": "expanded"
+    },
+    {
+      "id": "snspd-speed-absorption",
+      "kind": "problem",
+      "title": "SNSPD speed vs absorption trade-off",
+      "summary": "Waveguide-integrated superconducting nanowire detectors need long nanowires to absorb efficiently, but length raises kinetic inductance - throttling recovery time and maximum count rate.",
+      "refs": [
+        "Vetter et al. (2016)"
+      ],
+      "depth": 4,
+      "status": "expanded"
+    },
+    {
+      "id": "spectral-heterogeneity",
+      "kind": "problem",
+      "title": "Spectral heterogeneity & unknown defect origin",
+      "summary": "The atomic structure of the defect centers (especially in hBN) is hard to isolate, so ensembles show broad zero-phonon-line scatter. Indistinguishable photons demand uniform transition energies and narrow linewidths.",
+      "refs": [
+        "Moon et al. (2020); Islam et al. (2024)"
+      ],
+      "depth": 4,
+      "status": "expanded"
+    },
+    {
+      "id": "telecom-silicon-mismatch",
+      "kind": "problem",
+      "title": "Telecom & silicon incompatibility",
+      "summary": "The platform emits at ~900-930 nm on native GaAs: photons attenuate at >2 dB/km in silica fiber (no long-distance QKD), and scaling demands monolithic integration on CMOS-compatible silicon rather than brittle, expensive III-V wafers.",
+      "refs": [],
+      "depth": 4,
+      "status": "expanded"
+    },
+    {
+      "id": "universal-platform-gap",
+      "kind": "problem",
+      "title": "No universal material platform",
+      "summary": "No single material excels at every quantum operation: silicon has mature CMOS foundries but zero second-order nonlinearity (inefficient electro-optic modulation and SPDC), while thin-film lithium niobate and III-V semiconductors bring huge chi(2) and gain but suffer etching difficulty, sidewall roughness and CMOS incompatibility.",
+      "refs": [
+        "Ramakrishnan et al. (2022); T. Dutta et al. (2025)"
+      ],
+      "depth": 4,
+      "status": "expanded"
+    },
+    {
+      "id": "afm-nanoindentation",
+      "kind": "solution",
+      "title": "AFM nanoindentation on chip-compatible SiO2/Si",
+      "summary": "Lithography-free AFM nanoindentation activates hBN single-photon emitters directly on chip-compatible SiO2/Si substrates with yields exceeding 30%.",
+      "refs": [
+        "Xu et al. (2021) - doi:10.1021/acs.nanolett.1c02640"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "asic-on-tfln",
+      "kind": "solution",
+      "title": "Amorphous SiC on unetched TFLN",
+      "summary": "Low-temperature amorphous silicon carbide deposited over unetched thin-film lithium niobate: CMOS-compatible rib-loaded a-SiC waveguides access the Pockels effect evanescently - intrinsic Q above 1.06x10^5 and high electro-optic tunability without damaging the crystal.",
+      "refs": [
+        "Li et al., APL Photonics 10 (2025) - doi:10.1063/5.0228408",
+        "Lopez-Rodriguez et al. (2023) - doi:10.48550/arxiv.2306.04491"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "cavity-snspd",
+      "kind": "solution",
+      "title": "Cavity-enhanced perpendicular SNSPDs",
+      "summary": "Sub-micron nanowires embedded perpendicularly inside silicon photonic-crystal cavities decouple absorption from length: high efficiency with an order-of-magnitude lower kinetic inductance - ~510 ps recovery, ~32 ps jitter, gigahertz count-rate potential at telecom wavelengths.",
+      "refs": [
+        "Vetter et al., Nano Lett. 16, 7085 (2016) - doi:10.1021/acs.nanolett.6b03344"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "collective-radiative-coupling",
+      "kind": "solution",
+      "title": "Engineered collective radiative coupling",
+      "summary": "Collective excitonic modes across extended lattices show cooperative Lamb shifts and modified decay rates - the levers for synchronizing phase coherence across large polaritonic networks.",
+      "refs": [
+        "'Engineering radiative coupling of excitons in 2D semiconductors', Optica"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "dipolar-quantum-wires",
+      "kind": "solution",
+      "title": "Dipolar excitonic quantum wires",
+      "summary": "Dual-gate electrostatic control over 1D quantum-confined dipolar excitons at atomically sharp lateral interfaces: spatially separating electron and hole boosts lifetimes by orders of magnitude while keeping large dipole moments - the long-lived, interacting medium photon blockade needs.",
+      "refs": [
+        "'Dipolar excitonic quantum wires at atomically sharp lateral interfaces' - arXiv:2509.24465"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "ebeam-blue-emitters",
+      "kind": "solution",
+      "title": "Site-specific e-beam blue emitters",
+      "summary": "Pre-irradiation annealing plus site-specific electron-beam impact robustly fabricates blue quantum emitters in hBN via controlled carbon-cluster fragmentation.",
+      "refs": [
+        "Gale et al., ACS Photonics 9, 2170 (2022) - doi:10.1021/acsphotonics.2c00631"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "ecbg",
+      "kind": "solution",
+      "title": "Electrically contacted CBG (eCBG) + DBR mirror",
+      "summary": "Instead of full 360-degree trenches, narrow unetched ridges connect the central mesa to external pads across an embedded PIN diode: a bias voltage stabilizes the charge environment, suppresses charge noise and enables wide-range Stark tuning while preserving the cavity resonance. Growing the resonator over an epitaxial distributed Bragg reflector floor redirects substrate-bound photons upward, pushing extraction toward the >80% benchmark - one architecture healing two problems.",
+      "refs": [
+        "Wijitpatima, Mudi, Reitzenstein et al., 'Bright Electrically Contacted Circular Bragg Grating Resonators with Deterministically Integrated Quantum Dots', ACS Nano (Nov 2024)"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "fib-edge-milling",
+      "kind": "solution",
+      "title": "Focused-ion-beam edge & vacancy creation",
+      "summary": "FIB-milled nanoscale hole arrays in hBN create localized photoluminescence matching the patterned geometry at high yield - deterministic emitter formation via controlled edges and vacancies.",
+      "refs": [
+        "Ziegler et al., Nano Lett. 19, 2121 (2019) - doi:10.1021/acs.nanolett.9b00357"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "fs-laser-hbn-waveguide",
+      "kind": "solution",
+      "title": "Femtosecond-laser hBN defects in waveguides",
+      "summary": "Femtosecond-laser processing writes hBN defects directly into Si3N4 waveguides with 3D control at the evanescent-field maximum - bright room-temperature single-photon emission coupled into the circuit.",
+      "refs": [
+        "Deterministic hBN-in-Si3N4 integration (per T. Dutta et al. 2025 review)"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "hbn-spectral-families",
+      "kind": "solution",
+      "title": "Large-scale statistics: 11 hBN spectral families",
+      "summary": "Statistical analysis of >10,000 hBN emission lines reveals 11 discrete, narrow spectral families between 1.6 and 2.2 eV governed by flake morphology - emission is not random, and host environment becomes a fabrication roadmap for eliminating dielectric inhomogeneity.",
+      "refs": [
+        "Islam et al., ACS Nano 18, 20980 (2024) - doi:10.1021/acsnano.3c10403"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "hybrid-metal-cbg",
+      "kind": "solution",
+      "title": "Hybrid dielectric-metal CBG cavities",
+      "summary": "Hybrid dielectric-metal CBGs with optimized radial trenches and transparent conductive gate layers tighten mode confinement at the exact dot coordinate - high Purcell enhancement sustaining gigahertz-clock generation of indistinguishable photons without sacrificing extraction.",
+      "refs": [
+        "Rickert et al. (2023/2024), 'High Purcell Enhancement in Quantum-Dot Hybrid Circular Bragg Grating Cavities'"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "iiiv-on-sin",
+      "kind": "solution",
+      "title": "Wafer-scale III-V on silicon nitride",
+      "summary": "Direct bonding of active III-V gain and nonlinear material onto ultra-low-loss Si3N4 circuits: adiabatic interlayer tapers reach coupling losses below 25 mdB while pairing lasers and modulators with sub-dB/m waveguides.",
+      "refs": [
+        "Wafer-scale heterogeneous III-V-on-Si3N4 platform (per T. Dutta et al. 2025 review)"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "interfacial-ct-excitons",
+      "kind": "solution",
+      "title": "Interfacial charge-transfer excitons",
+      "summary": "Charge-transfer excitons at MoSe2/WSe2 lateral boundaries show sublinear power saturation - confirming strong inter-excitonic repulsion without sacrificing quantum confinement, a viable medium for single-photon nonlinearities.",
+      "refs": [
+        "Vandoolaeghe et al., 'Dipolar Interfacial Excitons in Lateral Semiconductor Heterostructures' (2025) - doi:10.48550/arxiv.2509.24465"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "lnoi-integrated",
+      "kind": "solution",
+      "title": "Thin-film lithium niobate (LNOI) circuits",
+      "summary": "Periodically poled LNOI combines a wide transparency window, ultralow propagation loss and massive chi(2): on-chip time-bin entangled Bell states at 242 MHz/mW brightness with 91.9% tomography fidelity on a single chip.",
+      "refs": [
+        "Finco et al. (2024) - doi:10.48550/arxiv.2407.04048"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "moire-confinement",
+      "kind": "solution",
+      "title": "Moire superlattice confinement",
+      "summary": "Twisted-bilayer moire potentials natively create dense, highly uniform periodic lattices at domain boundaries; global electrostatic gating then tunes the U/t ratio - thousands of identical sites without per-site wiring grids.",
+      "refs": [
+        "Hu et al., Science Advances 10 (2024) - doi:10.1126/sciadv.adk6369; related moire lattice studies"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "multitip-edge-couplers",
+      "kind": "solution",
+      "title": "Inverse-designed multi-tip edge couplers",
+      "summary": "Multi-tip edge tapers reshape the on-chip mode at the facet to match high-NA fiber: 0.15 dB per facet (>96.5% transmission) at 1550 nm, broadband and stable across TE and TM polarizations.",
+      "refs": [
+        "High-efficiency multi-tip Si3N4 edge coupling (per T. Dutta et al. 2025 review)"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "nip-diode-qd",
+      "kind": "solution",
+      "title": "Droplet-etched QDs in n-i-p diodes",
+      "summary": "Droplet-etched GaAs quantum dots embedded in contacted n-i-p diode structures reach T2* ~ 6.8 ns - near the Fourier transform limit - lifting corrected HOM visibility toward 97% without spin-echo pulse sequences.",
+      "refs": [
+        "Reitzenstein & Ludwig group studies on charge-noise-mitigated GaAs QDs"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "nn-mesh-calibration",
+      "kind": "solution",
+      "title": "Neural-network black-box mesh calibration",
+      "summary": "Tandem neural networks with differential-evolution sampling infer per-element loss, resonance shifts and thermal crosstalk from global spectral power distributions - non-invasive, automated, real-time calibration of large programmable photonic meshes.",
+      "refs": [
+        "Pai et al., IEEE JSTQE 26, 1 (2020) - doi:10.1109/jstqe.2020.2997849",
+        "Pai et al., Nanophotonics 12, 985 (2023) - doi:10.1515/nanoph-2022-0527"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "oband-qd-on-silicon",
+      "kind": "solution",
+      "title": "Telecom O-band QDs grown on Si(001)",
+      "summary": "Direct epitaxy of InGaAs/GaAs quantum dots emitting at ~1.3 um on industry-standard Si(001), bridging the lattice mismatch with a GaP nucleation buffer and dislocation-filtering strain-reducing layers; in-situ e-beam CBGs reach 40% extraction and >99.3% purity - solving wavelength and substrate at once.",
+      "refs": [
+        "Gaur, Reitzenstein et al., APL Photonics (Dec 2025) - arXiv:2512.10073"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "quantum-calligraphy",
+      "kind": "solution",
+      "title": "Quantum calligraphy (AFM strain writing)",
+      "summary": "Monolayer WSe2 on a deformable polymer, indented by an AFM tip: strain 'writes' emitters at nanometre-precise sites (single-photon emission up to 60 K) with real-time patterning for cavity coupling.",
+      "refs": [
+        "Rosenberger et al., ACS Nano 13, 904 (2019) - doi:10.1021/acsnano.8b08730"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "rare-earth-tfln",
+      "kind": "solution",
+      "title": "Rare-earth-doped thin-film memories",
+      "summary": "Tm3+-doped single-crystalline lithium niobate thin films keep bulk-like optical lifetimes and show narrow spectral hole burning at orders of magnitude lower power - quantum memory integrated onto the photonic chip.",
+      "refs": [
+        "S. Dutta et al., Nano Lett. 20, 741 (2019) - doi:10.1021/acs.nanolett.9b04679"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "stark-tunable-oband",
+      "kind": "solution",
+      "title": "Stark-tunable O-band sources on silicon",
+      "summary": "Adds electrical Stark tunability to the silicon-integrated O-band platform - vital for pulling remote fiber-coupled emitters into exact spectral resonance for entanglement distribution.",
+      "refs": [
+        "Tripathi et al., 'Stark-tunable O-band single-photon sources based on deterministically fabricated quantum dot-circular Bragg gratings on silicon' (preprint, 2025)"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "strain-exciton-correlation",
+      "kind": "solution",
+      "title": "Strain-correlated exciton energy tuning",
+      "summary": "In WSe2 on microstructures, localized-exciton energies correlate directly with strain-modulated free-exciton energies - an experimental framework for spectral tuning and for testing strain-mediated dark exciton-defect mixing models.",
+      "refs": [
+        "Moon et al., ACS Photonics 7, 1135 (2020) - doi:10.1021/acsphotonics.0c00626"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "structured-dielectric",
+      "kind": "solution",
+      "title": "Structured dielectric exciton environments",
+      "summary": "Deterministic dielectric engineering: embedding the 2D semiconductor in a tailored dielectric landscape suppresses local charge noise and establishes mesoscopic exciton-polariton domains with long-range coherence and narrow lines.",
+      "refs": [
+        "'Realization of mesoscopic exciton-polariton domains in a structured dielectric exciton environment'"
+      ],
+      "depth": 5,
+      "status": "expanded"
+    },
+    {
+      "id": "afm-serial-throughput",
+      "kind": "problem",
+      "title": "Serial tip writing cannot reach wafer scale",
+      "summary": "Same wall as strain calligraphy: indentation is one-site-at-a-time and wafer-scale arrays need a parallel or stamped writing modality that preserves nanometre registry.",
+      "refs": [
+        "Convergent with the quantum-calligraphy branch",
+        "Shared bottleneck of all tip-based emitter writing; parallel-probe heritage exists in data storage (IBM Millipede) but has never been transferred to 2D-emitter activation"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "asic-absorption-floor",
+      "kind": "problem",
+      "title": "Amorphous SiC mid-gap absorption sits orders above quantum loss budgets",
+      "summary": "Deposited a-SiC carries mid-gap states: intrinsic Q ~ 1x10^5 corresponds to dB/cm-scale propagation loss, 10-100x above what photon-loss-is-decoherence budgets allow, and the anneals that would heal the film damage the underlying LN. The CMOS-compatibility win is currently paid for in photons.",
+      "refs": [
+        "Li et al., APL Photonics 10 (2025) - the reported Q is the constraint"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "blue-emitter-spectral-lock",
+      "kind": "problem",
+      "title": "B-centre wavelength is fixed at ~436 nm with no tuning demonstrated at scale",
+      "summary": "Blue emitters are unusually uniform across sites - but uniformity without tunability is a trap: residual GHz-scale offsets between sites cannot yet be closed by demonstrated Stark or strain tuning, and 436 nm is mismatched to telecom fiber, silicon detectors' sweet spot, and most cavity platforms.",
+      "refs": [
+        "Fournier et al., Nat. Commun. 12, 3779 (2021) - position-controlled blue emitters",
+        "Gale et al., ACS Photonics 9, 2170 (2022)"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "carbon-dose-stochastics",
+      "kind": "problem",
+      "title": "Electron dose sets a probability, not an emitter count",
+      "summary": "Irradiation dose controls the Poisson mean of emitter creation, not the actual number per site: some sites get zero, some get two - and a two-emitter site poisons single-photon purity. Deterministic one-and-only-one creation per site is unsolved for every irradiation-based route.",
+      "refs": [
+        "Dose-yield statistics in Fournier et al. (2021) and Gale et al. (2022)"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "cavity-bandwidth-vs-multiplexing",
+      "kind": "problem",
+      "title": "Cavity enhancement narrows detection to the cavity linewidth",
+      "summary": "Decoupling absorption from nanowire length via a cavity buys speed at the price of optical bandwidth: detection efficiency is now resonant. Wavelength-multiplexed quantum processors would need a tuned detector cavity per channel - a calibration and footprint explosion.",
+      "refs": [
+        "Intrinsic to the resonant-absorption geometry of Vetter et al. (2016)"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "cooperative-loss-problem",
+      "kind": "problem",
+      "title": "Collective coupling gives collective decay in the same coin",
+      "summary": "The cooperative Lamb shifts that would synchronize a lattice come packaged with superradiant decay: coherence leaks faster as the network grows. No mechanism has been demonstrated that keeps the coherent collective shift while suppressing the dissipative collective channel in a 2D emitter lattice.",
+      "refs": [
+        "Dicke physics; the engineering question is open in the 2D-lattice context of the Optica report"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "ct-exciton-photon-extraction",
+      "kind": "problem",
+      "title": "Cavity fields cannot be aligned to growth-defined 1D boundary lines",
+      "summary": "CT excitons live where the growth put the heterointerface - a 1D line of fixed position and orientation. Aligning a cavity or waveguide field antinode, with the right in-plane polarization, to that line (rather than placing the emitter in the field, as every other platform does) is an unsolved inverse-geometry problem.",
+      "refs": [
+        "Vandoolaeghe et al. (2025) characterize the excitons; no cavity integration exists"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "dipole-oscillator-tradeoff",
+      "kind": "problem",
+      "title": "Electron-hole separation buys lifetime by selling the photon interface",
+      "summary": "The same spatial separation that extends dipolar-exciton lifetimes and strengthens interactions suppresses oscillator strength - the exciton couples to light more weakly exactly as it becomes more useful for blockade. Photon blockade needs both strong interaction AND efficient photon exchange; no published scheme quantifies a way to break the tradeoff at the single-photon level.",
+      "refs": [
+        "Intrinsic dipolar-exciton physics; arXiv:2509.24465 reports the lifetime gain, not the interface recovery",
+        "Convergent with dipolar-quantum-wires"
+      ],
+      "depth": 6,
+      "status": "open-frontier"
+    },
+    {
+      "id": "disorder-cooperativity-threshold",
+      "kind": "problem",
+      "title": "The disorder threshold that kills cooperativity is unmeasured",
+      "summary": "Static site-energy disorder localizes collective modes; beyond some inhomogeneous-broadening threshold, cooperativity dies. That threshold - the single number that decides whether real, disordered 2D emitter lattices can ever host collective quantum states - has not been measured or reliably predicted.",
+      "refs": [
+        "Localization-vs-cooperativity theory exists for atomic arrays; no 2D-semiconductor measurement"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "droplet-site-randomness",
+      "kind": "problem",
+      "title": "Charge control and site control live in different platforms",
+      "summary": "Droplet-etched dots nucleate at random positions: the n-i-p stack delivers transform-limited lines but cannot say where. Buried-stressor growth delivers position but not (yet) this charge quality. No single platform has demonstrated site control + charge control + high-extraction cavity simultaneously - the field's three-way trilemma.",
+      "refs": [
+        "Contrast between the Reitzenstein/Ludwig droplet results and the buried-stressor scqd-cbg platform"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "evanescent-beta-ceiling",
+      "kind": "problem",
+      "title": "Evanescent placement caps emitter-to-mode coupling at percent level",
+      "summary": "The emitter sits in the evanescent tail of the Si3N4 mode, so the single-emitter beta factor stays at the few-percent level and the random dipole orientation cuts it further - most emitted photons never enter the circuit. Deterministic high-beta geometries (emitter inside the core, slot modes, cavity assistance) remain undemonstrated for written hBN defects.",
+      "refs": [
+        "Evanescent-coupling beta estimates in hybrid hBN/SiN integration studies"
+      ],
+      "depth": 6,
+      "status": "expanded"
+    },
+    {
+      "id": "family-selective-synthesis",
+      "kind": "problem",
+      "title": "No protocol deterministically produces a chosen spectral family",
+      "summary": "Eleven families were revealed by measuring 10,000+ lines after the fact; no growth, anneal, or activation protocol yet takes 'family 7, at this site' as an input. The roadmap is descriptive - turning correlation into synthesis control is the entire remaining problem.",
+      "refs": [
+        "Islam et al., ACS Nano 18, 20980 (2024) - the statistical map itself"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "hbn-defect-identity",
+      "kind": "problem",
+      "title": "Chemical identity of activated hBN emitters unknown",
+      "summary": "Indentation activates emission without selecting a defect species: wavelength, dipole orientation, and spin structure are lottery draws. Until the microscopic defect (carbon complexes? vacancies? which charge state?) is identified and deliberately targeted, every activation route is spray-and-pray.",
+      "refs": [
+        "Sajid, Ford & Reimers, Rep. Prog. Phys. 83, 044501 (2020) - review of the unresolved identification problem",
+        "Xu et al. (2021) - activation without species control",
+        "Ziegler et al., Nano Lett. 19, 2121 (2019); species left unassigned",
+        "Convergent with afm-nanoindentation and fib-edge-milling"
+      ],
+      "depth": 6,
+      "status": "expanded"
+    },
+    {
+      "id": "heterobond-yield-reliability",
+      "kind": "problem",
+      "title": "Wafer-bond voids, CTE stress and interface aging cap yield and lifetime",
+      "summary": "Direct III-V/Si3N4 bonding must survive thermal cycling and years of operation: interfacial voids, coefficient-of-thermal-expansion stress, and slow interface degradation set laser yield and reliability limits that quantum-grade loss budgets amplify - one bad interface is a dead quantum channel, not a 3 dB penalty.",
+      "refs": [
+        "Heterogeneous integration reliability literature (per T. Dutta et al. 2025 review context)"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "high-na-fiber-splice-penalty",
+      "kind": "problem",
+      "title": "High-NA intermediate fiber pushes the loss up the link",
+      "summary": "The facet record relies on high-NA specialty fiber whose mode mismatches standard SMF-28: the splice between them costs what the facet saved. End-to-end standard-fiber-to-chip loss, not facet loss, is the quantum-relevant number - and it remains unsolved.",
+      "refs": [
+        "Specialty-to-standard fiber splice loss data"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "in-operando-recalibration",
+      "kind": "problem",
+      "title": "Calibration is a snapshot; quantum operation forbids the probe light that tracking drift needs",
+      "summary": "The NN model is trained once, but temperature and aging drift continuously. Recalibrating means injecting classical probe light or tapping power - both contaminate or attenuate single-photon signals. Calibrate-while-computing, using only the quantum traffic itself, has no demonstrated solution.",
+      "refs": [
+        "Pai et al. (2020, 2023) calibrate offline; the in-operando gap is explicit in the programmable-photonics literature"
+      ],
+      "depth": 6,
+      "status": "expanded"
+    },
+    {
+      "id": "integrated-isolator-gap",
+      "kind": "problem",
+      "title": "No CMOS-compatible on-chip optical isolator",
+      "summary": "On-chip pumps and lasers sit unprotected: back-reflections from every downstream facet destabilize them, and the classical fix - magneto-optic garnet isolators - does not integrate with CMOS or SiN photonics. A whole-platform Achilles heel that every integrated quantum light source shares.",
+      "refs": [
+        "Long-standing gap; magnetless approaches exist but none meets loss/bandwidth/footprint simultaneously"
+      ],
+      "depth": 6,
+      "status": "expanded"
+    },
+    {
+      "id": "interface-meander-disorder",
+      "kind": "problem",
+      "title": "'Atomically sharp' interfaces meander and fragment the wire into puddles",
+      "summary": "Lateral heterointerfaces wander on monolayer scales during growth; the resulting inhomogeneous 1D potential breaks the wire into localized puddles, destroying the extended interacting channel that transport and blockade proposals assume. Micron-scale interface straightness is beyond current epitaxy.",
+      "refs": [
+        "Interface roughness characterization in lateral TMD heterostructure growth studies"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "ion-beam-collateral-damage",
+      "kind": "problem",
+      "title": "Ion implantation and amorphization halo around milled sites",
+      "summary": "Ga+ milling implants gallium and amorphizes a halo of lattice around each target zone: parasitic emitters, Raman-visible damage, and degraded optical quality co-locate with exactly the sites the circuit needs to be cleanest.",
+      "refs": [
+        "Standard FIB damage physics; documented in hBN FIB-patterning studies"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "metal-quenching-knife-edge",
+      "kind": "problem",
+      "title": "The mirror that boosts Purcell absorbs at the antinode",
+      "summary": "Metal layers placed close enough to confine the mode also absorb where the field is maximal: nanometre spacer errors flip Purcell enhancement into quenching, and the transparent-conductive gate layers add loss inside the cavity mode. The design lives on a fabrication knife-edge with no demonstrated tolerance window.",
+      "refs": [
+        "Rickert et al. (2023/2024) - the metal proximity tradeoff is central to their optimization"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "moire-site-addressability",
+      "kind": "problem",
+      "title": "Individual moire sites are optically unaddressable",
+      "summary": "Moire pitch is sub-10 nm - two orders below the diffraction limit - and the global gate tunes all sites together. No scheme reads or writes ONE moire quantum site without disturbing its neighbours; the platform trades per-site wiring away and gets per-site access denial in return.",
+      "refs": [
+        "Pitch-vs-addressability constraint inherent to moire lattices"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "morphology-coupling-mechanism",
+      "kind": "problem",
+      "title": "Why flake morphology selects a family is mechanistically unknown",
+      "summary": "Thickness, strain state, edge termination, and dielectric environment all co-vary with 'morphology' - which variable actually pins a family is unresolved, so the correlation lacks the causal handle that fabrication control would require.",
+      "refs": [
+        "Open question stated by the Islam et al. (2024) analysis"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "nanoscale-strain-metrology",
+      "kind": "problem",
+      "title": "No non-destructive nm-scale strain-tensor imaging co-located with spectroscopy",
+      "summary": "Testing any strain model needs the full local strain tensor at the emitter, measured without destroying it: TEM is destructive, AFM sees only surface topography, and optical methods average over the diffraction limit. The metrology gap blocks the physics.",
+      "refs": [
+        "Capability gap acknowledged across the strain-emitter literature"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "oband-indistinguishability-gap",
+      "kind": "problem",
+      "title": "High-visibility HOM from O-band dots on Si(001) is undemonstrated",
+      "summary": ">99.3% purity is proven, but two-photon interference visibility - the metric that matters for interference-based quantum protocols - has not been demonstrated at high visibility on the silicon-integrated O-band platform. Until it is, the platform's quantum-network claim rests on the easier half of the benchmark.",
+      "refs": [
+        "Gap explicit in the Gaur et al. (2025) results"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "packaging-attach-gap",
+      "kind": "problem",
+      "title": "Record lab facets do not survive volume packaging",
+      "summary": "0.15 dB/facet is measured on an alignment stage; epoxy shrinkage, thermal cycling, and multi-channel fiber-array tolerances re-add dB-scale loss in packaged devices. Passive, self-aligned, multi-port attach at manufacturing volume is the unsolved step between the hero number and a product.",
+      "refs": [
+        "Photonic packaging literature; the lab-to-package loss gap is well documented"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "phase-actuator-power-wall",
+      "kind": "problem",
+      "title": "mW thermo-optic shifters times 10^4 elements equals watts of on-chip heat",
+      "summary": "Thermal phase shifters dissipate ~mW each and crosstalk through the substrate; at mesh scale this is watts of heat feeding back into the very drift the calibration fights. Non-volatile or low-power alternatives (PCM, MEMS, ferroelectric) each currently fail one of: loss, speed, endurance, or CMOS process compatibility.",
+      "refs": [
+        "Phase-shifter technology comparisons in programmable photonics reviews"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "phonon-sideband-limit",
+      "kind": "problem",
+      "title": "With charge quieted, LA-phonon sidebands set the indistinguishability ceiling",
+      "summary": "Even a charge-stabilized dot dresses its photons with acoustic-phonon sidebands: spectral filtering buys indistinguishability by throwing photons away, and the sideband weight grows steeply with temperature - the QD platform is structurally cryogenic unless the phonon environment itself is engineered. This is the wall BEHIND the wall eCBG just removed.",
+      "refs": [
+        "Iles-Smith, McCutcheon, Nazir & Mork, Nature Photonics 11, 521 (2017) - the fundamental efficiency-indistinguishability tradeoff",
+        "Convergent with ecbg and nip-diode-qd",
+        "Convergent with ecbg; Iles-Smith et al. (2017)"
+      ],
+      "depth": 6,
+      "status": "expanded"
+    },
+    {
+      "id": "photorefractive-dc-drift",
+      "kind": "problem",
+      "title": "Photorefractive and DC-bias drift destabilize TFLN operating points",
+      "summary": "Leaving the LN unetched does not switch off its photorefractive charge trapping: the a-SiC circuit's evanescent access to the Pockels effect inherits the same drift wall as etched LNOI. Convergent bottleneck of everything built on lithium niobate.",
+      "refs": [
+        "Convergent with the lnoi-integrated branch",
+        "Xu et al., Opt. Express 29 (2021) - photorefractive mitigation in TFLN microresonators",
+        "bias-drift studies across the TFLN modulator literature"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "polariton-domain-quantum-signatures",
+      "kind": "problem",
+      "title": "Mesoscopic coherence proven, quantum nonlinearity not",
+      "summary": "Long-range coherence and narrow lines in structured-dielectric polariton domains are classical-compatible observations. No measurement has yet shown single-quantum nonlinearity, antibunching, or nonclassical correlations in these domains - their quantum utility is asserted, not demonstrated.",
+      "refs": [
+        "The mesoscopic-domain report itself contains no quantum-correlation measurement"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "poling-uniformity-wafer",
+      "kind": "problem",
+      "title": "Ferroelectric poling disorder breaks wafer-scale phase-matching reproducibility",
+      "summary": "Periodically poled duty cycle wanders across a wafer; quasi-phase-matching wavelength and efficiency then vary die to die, so entangled-pair brightness and joint-spectral purity are chip-lottery outcomes rather than design parameters.",
+      "refs": [
+        "Documented spread in PPLN-on-insulator device statistics; Finco et al. (2024) report single-die results"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "predictive-strain-hamiltonian",
+      "kind": "problem",
+      "title": "No validated map from local strain tensor to single-emitter spectrum",
+      "summary": "The correlation framework is ensemble-level; predicting one emitter's energy, fine structure, and dark-bright mixing from a measured local strain tensor fails because the strain-mediated defect-exciton hybridization model has never been tested at the single-site level.",
+      "refs": [
+        "Moon et al., ACS Photonics 7, 1135 (2020) - the untested model is theirs"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "remote-emitter-matching",
+      "kind": "problem",
+      "title": "Two remote dots must match in profile, not just frequency",
+      "summary": "Stark tuning closes the frequency offset between remote emitters, but two-photon interference between distinct dots also demands matched lifetimes, matched phonon environments, and matched temporal profiles - none of which a bias voltage controls. High-visibility HOM between two independent contacted CBG devices remains undemonstrated.",
+      "refs": [
+        "Two-source HOM state of the art lags single-source visibilities across the QD literature",
+        "Convergent with ecbg"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "residual-dislocation-noise",
+      "kind": "problem",
+      "title": "Filtered-but-nonzero dislocations near dots cause blinking and charge noise",
+      "summary": "Strain-reducing filter layers cut threading dislocations by orders of magnitude, but the survivors terminate near active dots as charge traps: blinking, spectral jumps, and line broadening. The dislocation-density floor achievable by filtering - and whether it is low enough for transform-limited emission - is unknown.",
+      "refs": [
+        "Gaur et al. (Dec 2025), arXiv:2512.10073 - purity demonstrated; noise floor uncharacterized"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "ridge-symmetry-perturbation",
+      "kind": "problem",
+      "title": "Contact ridges break the rotational symmetry the cavity mode needs",
+      "summary": "The unetched ridges that carry the bias current perturb the CBG's circular symmetry: mode distortion, polarization anisotropy, and extraction penalty scale with ridge number and width, trading electrical/mechanical robustness against optical performance with no established optimum.",
+      "refs": [
+        "Wijitpatima et al. (2024) - the geometry compromise is intrinsic to their design"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "room-temp-memory-gap",
+      "kind": "problem",
+      "title": "The memory layer re-imports the cryostat: no room-temperature integrated quantum memory exists",
+      "summary": "Rare-earth coherence lives below ~4 K, so a 'room-temperature quantum network' with a rare-earth memory is cryogenic after all. No platform - rare-earth, vapor, phononic, or otherwise - has demonstrated a chip-integrated quantum memory at 300 K with useful storage time, efficiency, and noise floor simultaneously. This is a structural hole in the entire genealogy.",
+      "refs": [
+        "Contrast: warm-vapor memories (FLAME, ORCA) work at 300 K but are benchtop cells, not integrated devices"
+      ],
+      "depth": 6,
+      "status": "expanded"
+    },
+    {
+      "id": "room-temp-spd-gap",
+      "kind": "problem",
+      "title": "The detector re-imports the cryostat: no room-temperature single-photon detector approaches SNSPD metrics",
+      "summary": "Commercial SNSPDs work in the 4 K range, delivering >90% efficiency, tens-of-ps jitter and <1 count/s dark rate. Ambient-temperature detectors sit four orders of magnitude worse on dark counts (~10^4 s^-1) at ~30% efficiency, and none resolves photon number - yet photon-number resolution is exactly what quantum-statistical metacrystals need at their outputs. The barrier is thermodynamic, not merely unattempted: the dominant photon-number-resolving mechanism (transition-edge sensing) has energy resolution dE = sqrt(4 kB T^2 C), scaling linearly with operating temperature. The full room-temperature quantum stack fails at its last component.",
+      "refs": [
+        "Ramakrishnan et al. (2022), 'Integrated Photonic Platforms for Quantum Technology: A Review' - commercially available SNSPDs typically work in the 4K temperature range; inability to work at higher temperatures drives cost",
+        "'Bridging quantum light and computation' (2025) - SNSPD metrics (>90% efficiency, tens of ps jitter, <1 cps) and the TES energy-resolution relation dE = sqrt(4 kB T^2 C)",
+        "T. Dutta et al. (2025), 'Advances in integrated quantum photonics for quantum sensing and communication' - ambient-temperature detector dark count rate 10^4 s^-1 at ~30% efficiency"
+      ],
+      "depth": 6,
+      "status": "open-frontier"
+    },
+    {
+      "id": "stark-window-broadening",
+      "kind": "problem",
+      "title": "The usable Stark window may not cover the inhomogeneous distribution",
+      "summary": "Large tuning fields induce carrier tunneling and field-driven broadening: the usable window (tuning achieved before linewidth degrades) may be narrower than the dot-to-dot inhomogeneous spread it must bridge. Whether Stark range can cover fabrication scatter at quantum-grade linewidths is an open quantitative question.",
+      "refs": [
+        "Field-dependent linewidth/tunneling physics of QD diode structures"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "strain-emitter-rt-quench",
+      "kind": "problem",
+      "title": "Strain-written WSe2 emitters quench far below 300 K",
+      "summary": "Strain traps in WSe2 confine excitons by only tens of meV, so single-photon emission dies above ~60-100 K as carriers thermally escape. The branch's flagship material fails the tree's own room-temperature mandate; deeper traps or a transfer of the writing concept to a robust host (hBN) is required.",
+      "refs": [
+        "Rosenberger et al. (2019) report single-photon emission only up to 60 K",
+        "Parto et al., Nat. Commun. 12, 3585 (2021) - room-temperature strain-induced WSe2 emitters need dielectric nanoantenna assistance"
+      ],
+      "depth": 6,
+      "status": "expanded"
+    },
+    {
+      "id": "strain-relaxation-drift",
+      "kind": "problem",
+      "title": "Polymer creep erases written strain landscapes",
+      "summary": "The deformable polymer that makes strain writable also makes it impermanent: viscoelastic relaxation and thermal cycling slowly rewrite the indentation field, so emitter energies drift over days. No encapsulation or crosslinking protocol has been shown to pin a written strain pattern for the device lifetimes photonic circuits assume.",
+      "refs": [
+        "Rosenberger et al., ACS Nano 13, 904 (2019) - the writing demonstration; long-term stability left uncharacterized"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "sub-10nm-dielectric-patterning",
+      "kind": "problem",
+      "title": "Exciton-Bohr-radius dielectric sculpting exceeds lithography",
+      "summary": "Shaping the dielectric landscape on the scale that actually moves exciton energies (< 10 nm, the Bohr radius) is beyond conventional lithography; self-assembly reaches the scale but cannot register to circuit coordinates. The technique works at mesoscopic scale precisely because that is the scale fabrication allows.",
+      "refs": [
+        "Resolution limits of dielectric patterning vs exciton length scales"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "thinfilm-linewidth-penalty",
+      "kind": "problem",
+      "title": "Thin-film interfaces broaden rare-earth lines beyond bulk performance",
+      "summary": "Surface and interface two-level systems, implantation damage, and film strain add homogeneous broadening and spectral diffusion relative to bulk crystals - eroding exactly the narrow-line advantage that justified rare earths, and capping storage fidelity.",
+      "refs": [
+        "S. Dutta et al., Nano Lett. 20, 741 (2019) report bulk-like lifetimes but the linewidth/diffusion penalty vs bulk remains the field's open issue"
+      ],
+      "depth": 6,
+      "status": "unmined"
+    },
+    {
+      "id": "twist-angle-disorder",
+      "kind": "problem",
+      "title": "Twist-angle disorder makes 'identical' moire sites non-identical",
+      "summary": "Sub-0.1-degree twist variation and lattice relaxation make the moire period drift across a sample: thousands-of-identical-sites becomes thousands-of-slightly-different-sites, reintroducing at the array level the inhomogeneity the platform promised to eliminate. The disorder is set at stacking and cannot currently be corrected afterwards.",
+      "refs": [
+        "Uri et al., Nature 581, 47 (2020) - direct mapping of twist-angle disorder"
+      ],
+      "depth": 6,
+      "status": "expanded"
+    },
+    {
+      "id": "abinitio-defect-screening",
+      "kind": "solution",
+      "title": "Ab-initio screening of candidate defect structures",
+      "summary": "High-throughput first-principles calculations match computed ZPL energies, phonon sidebands, and dipole orientations against measured families - the carbon-dimer assignment for the 4.1 eV line is the template success; extending firm assignments to the visible-range emitter zoo is in progress.",
+      "refs": [
+        "Mackoit-Sinkeviciene et al., Appl. Phys. Lett. 115, 212101 (2019)",
+        "Sajid, Ford & Reimers, Rep. Prog. Phys. 83, 044501 (2020)"
+      ],
+      "depth": 7,
+      "status": "budget-frontier"
+    },
+    {
+      "id": "cavity-purcell-beta-recovery",
+      "kind": "solution",
+      "title": "Purcell funneling: a cavity around the evanescent emitter",
+      "summary": "A microcavity co-located with the written defect redirects emission into the cavity mode, multiplying effective beta by the Purcell factor rather than by proximity - demonstrated for hBN emitters on dielectric cavities; deterministic alignment of writing site to cavity antinode is the residual fracture.",
+      "refs": [
+        "Vogl et al., 'Compact cavity-enhanced single-photon generation with hexagonal boron nitride', ACS Photonics 6, 1955 (2019)"
+      ],
+      "depth": 7,
+      "status": "budget-frontier"
+    },
+    {
+      "id": "diamond-phonon-memory",
+      "kind": "solution",
+      "title": "Room-temperature diamond optical-phonon memories",
+      "summary": "THz-bandwidth photons stored in diamond optical phonons at 300 K - genuinely room temperature and broadband, but the ~3.5 ps phonon lifetime caps storage at picoseconds: a synchronization buffer, not a network memory, unless phonon engineering extends the lifetime by orders of magnitude.",
+      "refs": [
+        "England et al., Phys. Rev. Lett. 114, 053602 (2015)"
+      ],
+      "depth": 7,
+      "status": "budget-frontier"
+    },
+    {
+      "id": "hbn-waveguide-monolith",
+      "kind": "solution",
+      "title": "Monolithic hBN waveguides: put the emitter inside the core",
+      "summary": "Fabricate the waveguide out of hBN itself so the emitter sits at the field maximum instead of the evanescent tail - hBN photonic crystal cavities and waveguides with embedded emitters have been demonstrated, trading the beta ceiling for hBN's own etching and loss problems.",
+      "refs": [
+        "Froch et al., 'Coupling hexagonal boron nitride quantum emitters to photonic crystal cavities', ACS Nano 14, 7085 (2020)",
+        "Kim et al., 'Photonic crystal cavities from hexagonal boron nitride', Nat. Commun. 9, 2623 (2018)"
+      ],
+      "depth": 7,
+      "status": "budget-frontier"
+    },
+    {
+      "id": "magnetless-acoustooptic-isolation",
+      "kind": "solution",
+      "title": "Magnet-free isolation via acousto-optic and time-modulated circuits",
+      "summary": "Acoustic pumping and electrically driven acousto-optics break reciprocity without magnets in CMOS-compatible photonics - isolation demonstrated on-chip, with the remaining fractures in insertion loss, bandwidth, and power overhead per isolated port.",
+      "refs": [
+        "Sohn, Kim & Bahl, Nat. Photonics 12, 91 (2018)",
+        "Kittlaus et al., Nat. Photonics 15, 43 (2021)"
+      ],
+      "depth": 7,
+      "status": "budget-frontier"
+    },
+    {
+      "id": "odmr-structural-correlation",
+      "kind": "solution",
+      "title": "Spin-resolved ODMR as a structural fingerprint",
+      "summary": "Room-temperature optically detected magnetic resonance on single hBN defects adds a spin-Hamiltonian fingerprint to the optical one, drastically narrowing the candidate structures for each emitter family - identification by cross-examination rather than optics alone.",
+      "refs": [
+        "Stern et al., Nat. Commun. 13, 618 (2022)"
+      ],
+      "depth": 7,
+      "status": "budget-frontier"
+    },
+    {
+      "id": "phonon-decoupled-excitation",
+      "kind": "solution",
+      "title": "Phonon-decoupled excitation protocols",
+      "summary": "Detuned swing-up and related protocols prepare the exciton while minimizing phonon-wavepacket generation at excitation - removing the excitation-induced part of the phonon dressing, though not the emission-side sideband itself.",
+      "refs": [
+        "Bracht et al., PRX Quantum 2, 040354 (2021)"
+      ],
+      "depth": 7,
+      "status": "budget-frontier"
+    },
+    {
+      "id": "phononic-bandgap-shielding",
+      "kind": "solution",
+      "title": "Phononic-crystal shielding of the emitter's acoustic environment",
+      "summary": "Patterning a phononic bandgap around the dot removes the acoustic-phonon density of states that feeds the sideband - attacking the mechanism rather than filtering its output. Theory and phononic-crystal fabrication both exist; a QD single-photon source inside an engineered full phononic bandgap with measured sideband suppression does not yet.",
+      "refs": [
+        "Iles-Smith et al., Nature Photonics 11, 521 (2017) frames the target; phononic-crystal cavity fabrication is mature in optomechanics"
+      ],
+      "depth": 7,
+      "status": "budget-frontier"
+    },
+    {
+      "id": "plasmonic-hybrid-deep-traps",
+      "kind": "solution",
+      "title": "Nanoantenna-deepened traps and Purcell-accelerated emission",
+      "summary": "Coupling strained WSe2 to plasmonic/dielectric nanoantennas both deepens the local potential and Purcell-accelerates radiative decay so it outruns thermal escape - room-temperature single-photon emission from WSe2 achieved this way, but it re-imports metal losses, the very G2 problem this branch was born to escape (a candidate future convergence with plasmonic-loss thinking).",
+      "refs": [
+        "Luo et al., 'Deterministic coupling of site-controlled quantum emitters in monolayer WSe2 to plasmonic nanocavities', Nat. Nanotechnol. 13, 1137 (2018)",
+        "Parto et al., Nat. Commun. 12, 3585 (2021)"
+      ],
+      "depth": 7,
+      "status": "budget-frontier"
+    },
+    {
+      "id": "qtm-insitu-twist-control",
+      "kind": "solution",
+      "title": "Quantum twisting microscope: twist as a live experimental knob",
+      "summary": "The QTM makes twist angle a continuously tunable in-situ parameter rather than a frozen stacking accident - enabling both metrology of twist disorder and dynamic correction, though currently as a scanning-probe instrument, not a scalable device architecture.",
+      "refs": [
+        "Inbar et al., Nature 614, 682 (2023)"
+      ],
+      "depth": 7,
+      "status": "budget-frontier"
+    },
+    {
+      "id": "self-configuring-meshes",
+      "kind": "solution",
+      "title": "Self-configuring and hardware-error-corrected meshes",
+      "summary": "Architectures where the mesh aligns itself - progressive self-configuration via local feedback and global hardware error correction that redistributes imperfection - reduce how much absolute calibration is needed at all; demonstrated with classical monitor light, with the quantum-traffic-only variant still open.",
+      "refs": [
+        "Miller, Photon. Res. 1, 1 (2013)",
+        "Bandyopadhyay, Hamerly & Englund, Optica 8, 1247 (2021)"
+      ],
+      "depth": 7,
+      "status": "budget-frontier"
+    },
+    {
+      "id": "strain-writing-in-hbn",
+      "kind": "solution",
+      "title": "Port strain writing from WSe2 to hBN's deep traps",
+      "summary": "hBN emitters are room-temperature stable because their defect levels sit ~1-2 eV deep; strain activation of hBN emitters (bubbles, wrinkles, indentation) keeps the deterministic-writing concept while escaping the WSe2 thermal ceiling - at the price of rejoining the hBN identity/heterogeneity walls.",
+      "refs": [
+        "Proscia et al., 'Near-deterministic activation of room-temperature quantum emitters in hexagonal boron nitride', Optica 5, 1128 (2018)"
+      ],
+      "depth": 7,
+      "status": "budget-frontier"
+    },
+    {
+      "id": "warm-vapor-chip-memories",
+      "kind": "solution",
+      "title": "Warm alkali-vapor memories, miniaturized toward the chip",
+      "summary": "FLAME and ORCA protocols store GHz-bandwidth photons in warm Rb/Cs vapor at 300 K with low noise; the integration path (vapor-filled hollow-core and anti-resonant waveguides, MEMS vapor cells) exists but efficiency, lifetime, and on-chip noise floors all degrade sharply at small mode volumes.",
+      "refs": [
+        "Finkelstein et al., Sci. Adv. 4, eaap8598 (2018) - FLAME",
+        "Kaczmarek et al., Phys. Rev. A 97, 042316 (2018) - ORCA"
+      ],
+      "depth": 7,
+      "status": "budget-frontier"
+    }
+  ],
+  "edges": [
+    [
+      "room-temp-quantum",
+      "qspm"
+    ],
+    [
+      "qspm",
+      "plasmonic-loss"
+    ],
+    [
+      "qspm",
+      "active-routing-cmos"
+    ],
+    [
+      "qspm",
+      "vibration-sensitivity"
+    ],
+    [
+      "qspm",
+      "photon-sources-detectors"
+    ],
+    [
+      "active-routing-cmos",
+      "active-iqp"
+    ],
+    [
+      "photon-sources-detectors",
+      "scqd-cbg"
+    ],
+    [
+      "plasmonic-loss",
+      "2d-quantum-emitters"
+    ],
+    [
+      "plasmonic-loss",
+      "platform-search"
+    ],
+    [
+      "vibration-sensitivity",
+      "exciton-shaping"
+    ],
+    [
+      "2d-quantum-emitters",
+      "deterministic-placement"
+    ],
+    [
+      "2d-quantum-emitters",
+      "spectral-heterogeneity"
+    ],
+    [
+      "active-iqp",
+      "universal-platform-gap"
+    ],
+    [
+      "active-iqp",
+      "fiber-chip-coupling"
+    ],
+    [
+      "active-iqp",
+      "deterministic-rt-spe"
+    ],
+    [
+      "active-iqp",
+      "mesh-calibration-crosstalk"
+    ],
+    [
+      "exciton-shaping",
+      "photon-blockade"
+    ],
+    [
+      "exciton-shaping",
+      "dielectric-disorder"
+    ],
+    [
+      "exciton-shaping",
+      "many-body-scaling"
+    ],
+    [
+      "platform-search",
+      "universal-platform-gap"
+    ],
+    [
+      "platform-search",
+      "snspd-speed-absorption"
+    ],
+    [
+      "scqd-cbg",
+      "cbg-charge-noise"
+    ],
+    [
+      "scqd-cbg",
+      "telecom-silicon-mismatch"
+    ],
+    [
+      "scqd-cbg",
+      "extraction-efficiency-ceiling"
+    ],
+    [
+      "cbg-charge-noise",
+      "ecbg"
+    ],
+    [
+      "cbg-charge-noise",
+      "nip-diode-qd"
+    ],
+    [
+      "deterministic-placement",
+      "quantum-calligraphy"
+    ],
+    [
+      "deterministic-placement",
+      "afm-nanoindentation"
+    ],
+    [
+      "deterministic-placement",
+      "fib-edge-milling"
+    ],
+    [
+      "deterministic-placement",
+      "ebeam-blue-emitters"
+    ],
+    [
+      "deterministic-rt-spe",
+      "fs-laser-hbn-waveguide"
+    ],
+    [
+      "dielectric-disorder",
+      "structured-dielectric"
+    ],
+    [
+      "dielectric-disorder",
+      "hbn-spectral-families"
+    ],
+    [
+      "extraction-efficiency-ceiling",
+      "ecbg"
+    ],
+    [
+      "extraction-efficiency-ceiling",
+      "hybrid-metal-cbg"
+    ],
+    [
+      "fiber-chip-coupling",
+      "multitip-edge-couplers"
+    ],
+    [
+      "many-body-scaling",
+      "moire-confinement"
+    ],
+    [
+      "many-body-scaling",
+      "collective-radiative-coupling"
+    ],
+    [
+      "mesh-calibration-crosstalk",
+      "nn-mesh-calibration"
+    ],
+    [
+      "photon-blockade",
+      "dipolar-quantum-wires"
+    ],
+    [
+      "photon-blockade",
+      "interfacial-ct-excitons"
+    ],
+    [
+      "snspd-speed-absorption",
+      "cavity-snspd"
+    ],
+    [
+      "spectral-heterogeneity",
+      "hbn-spectral-families"
+    ],
+    [
+      "spectral-heterogeneity",
+      "strain-exciton-correlation"
+    ],
+    [
+      "telecom-silicon-mismatch",
+      "oband-qd-on-silicon"
+    ],
+    [
+      "telecom-silicon-mismatch",
+      "stark-tunable-oband"
+    ],
+    [
+      "universal-platform-gap",
+      "lnoi-integrated"
+    ],
+    [
+      "universal-platform-gap",
+      "rare-earth-tfln"
+    ],
+    [
+      "universal-platform-gap",
+      "iiiv-on-sin"
+    ],
+    [
+      "universal-platform-gap",
+      "asic-on-tfln"
+    ],
+    [
+      "afm-nanoindentation",
+      "afm-serial-throughput"
+    ],
+    [
+      "afm-nanoindentation",
+      "hbn-defect-identity"
+    ],
+    [
+      "afm-nanoindentation",
+      "dielectric-disorder"
+    ],
+    [
+      "asic-on-tfln",
+      "photorefractive-dc-drift"
+    ],
+    [
+      "asic-on-tfln",
+      "asic-absorption-floor"
+    ],
+    [
+      "cavity-snspd",
+      "cavity-bandwidth-vs-multiplexing"
+    ],
+    [
+      "cavity-snspd",
+      "room-temp-spd-gap"
+    ],
+    [
+      "collective-radiative-coupling",
+      "cooperative-loss-problem"
+    ],
+    [
+      "collective-radiative-coupling",
+      "disorder-cooperativity-threshold"
+    ],
+    [
+      "dipolar-quantum-wires",
+      "dipole-oscillator-tradeoff"
+    ],
+    [
+      "dipolar-quantum-wires",
+      "interface-meander-disorder"
+    ],
+    [
+      "ebeam-blue-emitters",
+      "blue-emitter-spectral-lock"
+    ],
+    [
+      "ebeam-blue-emitters",
+      "carbon-dose-stochastics"
+    ],
+    [
+      "ecbg",
+      "phonon-sideband-limit"
+    ],
+    [
+      "ecbg",
+      "remote-emitter-matching"
+    ],
+    [
+      "ecbg",
+      "ridge-symmetry-perturbation"
+    ],
+    [
+      "fib-edge-milling",
+      "hbn-defect-identity"
+    ],
+    [
+      "fib-edge-milling",
+      "ion-beam-collateral-damage"
+    ],
+    [
+      "fs-laser-hbn-waveguide",
+      "hbn-defect-identity"
+    ],
+    [
+      "fs-laser-hbn-waveguide",
+      "evanescent-beta-ceiling"
+    ],
+    [
+      "hbn-spectral-families",
+      "family-selective-synthesis"
+    ],
+    [
+      "hbn-spectral-families",
+      "morphology-coupling-mechanism"
+    ],
+    [
+      "hybrid-metal-cbg",
+      "phonon-sideband-limit"
+    ],
+    [
+      "hybrid-metal-cbg",
+      "metal-quenching-knife-edge"
+    ],
+    [
+      "iiiv-on-sin",
+      "heterobond-yield-reliability"
+    ],
+    [
+      "iiiv-on-sin",
+      "integrated-isolator-gap"
+    ],
+    [
+      "interfacial-ct-excitons",
+      "dipole-oscillator-tradeoff"
+    ],
+    [
+      "interfacial-ct-excitons",
+      "ct-exciton-photon-extraction"
+    ],
+    [
+      "lnoi-integrated",
+      "photorefractive-dc-drift"
+    ],
+    [
+      "lnoi-integrated",
+      "poling-uniformity-wafer"
+    ],
+    [
+      "moire-confinement",
+      "twist-angle-disorder"
+    ],
+    [
+      "moire-confinement",
+      "moire-site-addressability"
+    ],
+    [
+      "multitip-edge-couplers",
+      "packaging-attach-gap"
+    ],
+    [
+      "multitip-edge-couplers",
+      "high-na-fiber-splice-penalty"
+    ],
+    [
+      "nip-diode-qd",
+      "phonon-sideband-limit"
+    ],
+    [
+      "nip-diode-qd",
+      "droplet-site-randomness"
+    ],
+    [
+      "nn-mesh-calibration",
+      "in-operando-recalibration"
+    ],
+    [
+      "nn-mesh-calibration",
+      "phase-actuator-power-wall"
+    ],
+    [
+      "oband-qd-on-silicon",
+      "residual-dislocation-noise"
+    ],
+    [
+      "oband-qd-on-silicon",
+      "oband-indistinguishability-gap"
+    ],
+    [
+      "quantum-calligraphy",
+      "strain-relaxation-drift"
+    ],
+    [
+      "quantum-calligraphy",
+      "strain-emitter-rt-quench"
+    ],
+    [
+      "quantum-calligraphy",
+      "afm-serial-throughput"
+    ],
+    [
+      "rare-earth-tfln",
+      "thinfilm-linewidth-penalty"
+    ],
+    [
+      "rare-earth-tfln",
+      "room-temp-memory-gap"
+    ],
+    [
+      "stark-tunable-oband",
+      "remote-emitter-matching"
+    ],
+    [
+      "stark-tunable-oband",
+      "stark-window-broadening"
+    ],
+    [
+      "strain-exciton-correlation",
+      "predictive-strain-hamiltonian"
+    ],
+    [
+      "strain-exciton-correlation",
+      "nanoscale-strain-metrology"
+    ],
+    [
+      "structured-dielectric",
+      "sub-10nm-dielectric-patterning"
+    ],
+    [
+      "structured-dielectric",
+      "polariton-domain-quantum-signatures"
+    ],
+    [
+      "evanescent-beta-ceiling",
+      "hbn-waveguide-monolith"
+    ],
+    [
+      "evanescent-beta-ceiling",
+      "cavity-purcell-beta-recovery"
+    ],
+    [
+      "hbn-defect-identity",
+      "abinitio-defect-screening"
+    ],
+    [
+      "hbn-defect-identity",
+      "odmr-structural-correlation"
+    ],
+    [
+      "in-operando-recalibration",
+      "self-configuring-meshes"
+    ],
+    [
+      "integrated-isolator-gap",
+      "magnetless-acoustooptic-isolation"
+    ],
+    [
+      "phonon-sideband-limit",
+      "phononic-bandgap-shielding"
+    ],
+    [
+      "phonon-sideband-limit",
+      "phonon-decoupled-excitation"
+    ],
+    [
+      "room-temp-memory-gap",
+      "warm-vapor-chip-memories"
+    ],
+    [
+      "room-temp-memory-gap",
+      "diamond-phonon-memory"
+    ],
+    [
+      "strain-emitter-rt-quench",
+      "strain-writing-in-hbn"
+    ],
+    [
+      "strain-emitter-rt-quench",
+      "plasmonic-hybrid-deep-traps"
+    ],
+    [
+      "twist-angle-disorder",
+      "qtm-insitu-twist-control"
+    ]
+  ],
+  "convergences": {
+    "universal-platform-gap": [
+      "active-iqp",
+      "platform-search"
+    ],
+    "dielectric-disorder": [
+      "exciton-shaping",
+      "afm-nanoindentation"
+    ],
+    "ecbg": [
+      "cbg-charge-noise",
+      "extraction-efficiency-ceiling"
+    ],
+    "hbn-spectral-families": [
+      "dielectric-disorder",
+      "spectral-heterogeneity"
+    ],
+    "afm-serial-throughput": [
+      "afm-nanoindentation",
+      "quantum-calligraphy"
+    ],
+    "hbn-defect-identity": [
+      "afm-nanoindentation",
+      "fib-edge-milling",
+      "fs-laser-hbn-waveguide"
+    ],
+    "photorefractive-dc-drift": [
+      "asic-on-tfln",
+      "lnoi-integrated"
+    ],
+    "dipole-oscillator-tradeoff": [
+      "dipolar-quantum-wires",
+      "interfacial-ct-excitons"
+    ],
+    "phonon-sideband-limit": [
+      "ecbg",
+      "hybrid-metal-cbg",
+      "nip-diode-qd"
+    ],
+    "remote-emitter-matching": [
+      "ecbg",
+      "stark-tunable-oband"
+    ]
+  },
+  "reviews": [
+    {
+      "node": "qspm",
+      "claim": "Metacrystal imposes allowed/forbidden quantum-statistical bands; in-band statistics propagate undistorted, out-of-band are suppressed or driven to the nearest accessible statistical state; bands set by meta-atom geometry and arrangement; operation at room temperature.",
+      "verdict": "confirmed",
+      "by": "Claude (Fable 5) - read of the primary source",
+      "date": "2026-07-25",
+      "evidence": [
+        {
+          "doc": "qspm",
+          "page": 1,
+          "quote": "multiphoton fields with statistics within the allowed bands propagate without distortion, whereas fields in forbidden bands are suppressed or driven towards the nearest accessible statistical state"
+        },
+        {
+          "doc": "qspm",
+          "page": 1,
+          "quote": "a plasmonic structure composed of nanoantennas acting as meta-atoms"
+        },
+        {
+          "doc": "qspm",
+          "page": 6,
+          "quote": "establishes a platform for robust many-body quantum technologies operating at room temperature"
+        }
+      ],
+      "note": "The seed node is a faithful paraphrase of the abstract, near-verbatim on the band mechanism. The whole tree's root claim is sound."
+    },
+    {
+      "node": "plasmonic-loss",
+      "claim": "Plasmonic loss in gold destroys the quantum light within microscopic distances; quantum states cannot yet cross a chip.",
+      "verdict": "qualified",
+      "by": "Claude (Fable 5) - read of the primary source",
+      "date": "2026-07-25",
+      "evidence": [
+        {
+          "doc": "qspm",
+          "page": 5,
+          "quote": "probabilities for different multiparticle states are preserved despite the inherent losses of the plasmonic crystal"
+        }
+      ],
+      "note": "The existence of inherent plasmonic loss is confirmed by the source. The magnitude claims ('within microscopic distances', 'cannot cross a chip') are NOT in the paper - no propagation length, ohmic-loss figure, or decoherence length appears anywhere in it. More interesting scientifically: the paper's own framing is that the statistical functionality SURVIVES the loss. That inverts the tree's implicit premise. The open problem is therefore not 'loss breaks the effect' but 'over what distance does the effect remain useful' - a distance-scaling question nobody has answered, and a sharper research target than the node currently states."
+    },
+    {
+      "node": "scqd-cbg",
+      "claim": "6x6 array at 100% fabrication yield, 47.1% photon extraction efficiency, 1.41 GHz zero-phonon linewidth, 99.58% single-photon purity, 81% HOM visibility under quasi-resonant excitation.",
+      "verdict": "qualified",
+      "by": "Claude (Fable 5) - read of the primary source",
+      "date": "2026-07-25",
+      "evidence": [
+        {
+          "doc": "gaur2025",
+          "page": 1,
+          "quote": "we fabricated a 6 x 6 scqd-cbg array with 100% device yield, with 35 devices falling within the radial-offset range where the simulated photon-extraction efficiency (pee) exceeds 20%"
+        },
+        {
+          "doc": "gaur2025",
+          "page": 1,
+          "quote": "in the best-aligned qd-cbg device, we achieve a pee of (47.1 +/- 3.8)%"
+        },
+        {
+          "doc": "gaur2025",
+          "page": 2,
+          "quote": "linewidth of (1.41 +/- 0.22) ghz, a radiative decay lifetime of (0.80 +/- 0.02) ns, a single-photon purity of (99.58 +/- 0.18)%, and a hong-ou-mandel two-photon interference visibility of (81 +/- 5)% under quasi-resonant excitation at saturation power"
+        }
+      ],
+      "note": "Every number is exact, including the error bars the node omits. The qualification is structural: 47.1% is the BEST-ALIGNED single device, not an array figure, and '100% yield' means all 36 devices were fabricated, with 35 inside the radial-offset window where simulated PEE exceeds 20%. Reading the node as 'a 6x6 array delivering 47.1%' overstates the source. Node summary corrected accordingly."
+    },
+    {
+      "node": "room-temp-spd-gap",
+      "claim": "SNSPDs operate at 1-3 K; room-temperature detectors are orders worse in dark counts, jitter or telecom efficiency, and none resolves photon number.",
+      "verdict": "corrected",
+      "by": "Claude (Fable 5) - read of three review sources",
+      "date": "2026-07-25",
+      "evidence": [
+        {
+          "doc": "ramakrishnan2022",
+          "page": 8,
+          "quote": "commercially available snspds typically work in the 4k temperature range"
+        },
+        {
+          "doc": "ramakrishnan2022",
+          "page": 8,
+          "quote": "their inability to work in higher temperatures negatively impacts cost"
+        },
+        {
+          "doc": "bridging2025",
+          "page": 17,
+          "quote": "snspds offer fast response times (tens of ps), high detection efficiencies (> 90%), and low dark count rates (< 1 cps)"
+        },
+        {
+          "doc": "dutta2025",
+          "page": 16,
+          "quote": "high dark count rate (104 s-1 at ambient temperature), and their efficiency is now limited to about 30%"
+        },
+        {
+          "doc": "bridging2025",
+          "page": 18,
+          "quote": "the energy resolution of a tes is related to the thermal noise and heat capacity of the system ... dE = sqrt(4 kb T^2 C), where kb is boltzmann's constant, t is the operating temperature"
+        }
+      ],
+      "note": "CORRECTION: '1-3 K' was wrong - the commercial figure is the 4 K range. Fixed in the G6 ledger. The frontier itself survives and gets much stronger: the ambient/cryogenic dark-count gap is now quantified at four orders of magnitude (10^4 s^-1 ambient vs < 1 cps), ambient efficiency ~30% vs > 90%, and - the real prize - the dominant photon-number-resolving mechanism (TES) has energy resolution dE = sqrt(4 kb T^2 C), which scales LINEARLY with operating temperature. Room-temperature photon-number resolution is therefore not merely unbuilt; the leading mechanism carries a thermodynamic penalty of order 10^3 in energy resolution between 100 mK and 300 K. That converts F1 from a survey claim ('nobody has done it') into a physics claim ('here is the barrier and its scaling') - which is what makes it publishable."
+    },
+    {
+      "node": "exciton-shaping",
+      "claim": "Nanostructured gate electrodes on monolayer MoSe2 sculpt exciton wave functions into dots, rings and scalable arrays with independently tunable energies; the traps pin energy states so vibration and drift cannot misalign coherence profiles.",
+      "verdict": "qualified",
+      "by": "Claude (Fable 5) - read of the primary source",
+      "date": "2026-07-25",
+      "evidence": [
+        {
+          "doc": "hu2024",
+          "page": 1,
+          "quote": "a technique using nanostructured gate electrodes to create tailored potential landscapes for excitons in 2d semiconductors, enabling in situ wave function shaping at the nanoscale"
+        },
+        {
+          "doc": "hu2024",
+          "page": 1,
+          "quote": "electrostatic traps for excitons in various geometries, such as quantum dots, rings, and arrays thereof. we show independent spectral tuning of spatially separated quantum dots, achieving degeneracy despite material disorder"
+        }
+      ],
+      "note": "The device claim is confirmed almost verbatim, including MoSe2. The qualification is the second clause: 'so acoustic vibration and drift cannot knock coherence profiles out of alignment' appears nowhere in the paper. The source claims degeneracy despite MATERIAL DISORDER - a static, fabrication-related robustness - not immunity to vibration or drift. That is the miner's extrapolation and must be labelled as such, or dropped."
+    }
+  ]
+}

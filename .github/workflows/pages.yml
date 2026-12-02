@@ -28,6 +28,7 @@ jobs:
         env:
           NEXT_PUBLIC_DEMO_ONLY: '1'
         run: |
+          rm public/recorded-run.json
           mv app/api "$RUNNER_TEMP/api"
           echo "module.exports = { output: 'export', basePath: '/research-cascade' }" > next.config.js
           npm run build

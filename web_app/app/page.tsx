@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { createClient, Session, SupabaseClient } from "@supabase/supabase-js";
+import { Quantum } from "../components/Quantum";
 import { Cascade } from "../components/Cascade";
 import {
   contiguous,
@@ -21,6 +22,13 @@ function remember(run?: string) {
   window.history.replaceState(null, "", window.location.pathname + query);
 }
 export default function Page() {
+  const [workspace, setWorkspace] = useState(false);
+  useEffect(() => {
+    setWorkspace(!process.env.NEXT_PUBLIC_DEMO_ONLY && new URLSearchParams(location.search).get("view") === "live");
+  }, []);
+  return workspace ? <Workspace /> : <Quantum />;
+}
+function Workspace() {
   const [client, setClient] = useState<SupabaseClient>(),
     [session, setSession] = useState<Session | null>(null),
     [live, setLive] = useState(false),
@@ -90,12 +98,13 @@ export default function Page() {
         <b>Research Cascade</b>
         {!process.env.NEXT_PUBLIC_DEMO_ONLY && <button
           onClick={() => {
-            remember(live ? undefined : "");
+            if (live) { location.assign(location.pathname); return; }
+            remember("");
             setInitialRun("");
             setLive(!live);
           }}
         >
-          {live ? "Open recorded replay" : "Open live workspace"}
+          {live ? "Open quantum cascade" : "Open live workspace"}
         </button>}
       </div>
       {!live && fileIssue && <p role="status">{fileIssue}</p>}

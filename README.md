@@ -2,21 +2,21 @@
 
 [Open the interactive browser demo](https://hasnat-gpu.github.io/research-cascade/). Anyone can use it without an account.
 
-Research Cascade helps an AI researcher trace a question through published approaches, inspect a supporting passage, and see which questions remain open. The public demo replays a recorded run using a fictional source. The quantum diagram is Figure 1 from the project's original explanation and illustrates how one solution can expose several new problems.
+The browser demo explores the archived quantum research project described in *Quantum Research Cascade - Explanation*. It includes all 103 nodes, 114 connections, and 10 convergences from the original graph, plus five archived claim reviews. Findings and review verdicts reproduce the project records.
 
 ## Try it
 
-1. Open the graph. Click the quantum diagram to read it at full size.
-2. Under **This run**, choose a finding. Under **Experiment assessment**, open a source to inspect its passage.
-3. Choose **Restart recorded run**, then **Play next recorded event** to see how the result developed.
+1. Open **Sources and evidence** on the initial metacrystal finding to read its reference and archived review.
+2. Select a problem under **Problems this exposes**, then follow a proposed solution.
+3. Use **Explore all findings** to jump to any of the eight generations. Click Figure 1 to inspect the original illustration at full size.
 
 ## Run a new investigation locally
 
-Follow [the setup and verification guide](HANDOFF.md) to start the local controller, authentication, PostgreSQL, and web app. The browser test creates disposable local researchers. The public recording contains no researcher credentials.
+Follow [the setup and verification guide](HANDOFF.md) to start the local controller, authentication, PostgreSQL, and web app. The browser test creates disposable local researchers. The public archive contains no researcher credentials.
 
 ## Connect the hosted research services
 
-The public demo works independently of these services. For a deployment that accepts new questions:
+The public archive works independently of these services. For a deployment that accepts new questions:
 
 1. Run the Linux controller and an OpenShell gateway. Configure the research-cascade sandbox, mounted worker, launcher and approved policy as described in the setup guide. Create a key in the [Tavily dashboard](https://app.tavily.com/) and configure the gateway to attach it as a bearer token only to POST https://api.tavily.com/search. Verify that search succeeds inside the sandbox and that an unapproved destination is denied.
 2. In [Nebius Token Factory](https://tokenfactory.nebius.com/), select model IDs available to your account. Set RESEARCH_MODELS=nebius, NEBIUS_MODELS and NEBIUS_API_KEY in the controller's private configuration. The setup guide gives the model map format.
