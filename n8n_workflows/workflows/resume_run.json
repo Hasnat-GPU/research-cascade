@@ -1,0 +1,223 @@
+{
+  "id": "resume_run",
+  "name": "Cascade resume run",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Receive command",
+      "id": "6f785f15-4636-4a98-a312-004baddb48c6",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "resume_run",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "e712bbeb-8d66-45c6-bbfc-c62c83a774cc",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cascadeInbound",
+          "name": "Cascade webhook access"
+        }
+      }
+    },
+    {
+      "name": "Validate input",
+      "id": "16ad0bda-b2f2-480f-a8c7-21e8df681835",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ !!(/^Bearer [^\\s]+$/i.test($json.headers.authorization || '') && $json.body && Object.keys($json.body).length === 2 && typeof $json.body.request_id === 'string' && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test($json.body.request_id) && typeof $json.body.run_id === 'string' && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test($json.body.run_id)) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Send command",
+      "id": "7e63e53d-3990-4ca9-8987-dda0d6549993",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        -100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://controller:8000/internal/runs/{{$json.body.run_id}}/resume",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $json.headers.authorization }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ ({ request_id: $json.body.request_id }) }}",
+        "options": {
+          "timeout": 5000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cascadeHost",
+          "name": "Cascade controller access"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "name": "Return result",
+      "id": "bb09e022-6cc4-41ef-be96-cf1efa8986fc",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        720,
+        -180
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.body }}",
+        "options": {
+          "responseCode": "={{ $json.statusCode }}"
+        }
+      }
+    },
+    {
+      "name": "Controller unavailable",
+      "id": "30f6af9a-cf04-4f37-a1d6-a62baa6f6e38",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        720,
+        -40
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"error\":\"controller_unavailable\"}",
+        "options": {
+          "responseCode": 502
+        }
+      }
+    },
+    {
+      "name": "Invalid command",
+      "id": "08cf42bb-a52e-428f-9f34-5a12e92ab9f2",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        720,
+        120
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"error\":\"invalid_command_or_missing_owner_token\"}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receive command": {
+      "main": [
+        [
+          {
+            "node": "Validate input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate input": {
+      "main": [
+        [
+          {
+            "node": "Send command",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Invalid command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send command": {
+      "main": [
+        [
+          {
+            "node": "Return result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Controller unavailable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "versionId": "b19543e9-a740-413a-92f8-cfb6e7df8f91"
+}

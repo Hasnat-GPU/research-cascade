@@ -1,0 +1,223 @@
+{
+  "id": "review_patch",
+  "name": "Cascade review patch",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Receive command",
+      "id": "75ff67be-4063-44ca-b6ce-3a02f8dc45ee",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "review_patch",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "9a3debda-ddd9-4918-bc4b-83caa6bc1977",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cascadeInbound",
+          "name": "Cascade webhook access"
+        }
+      }
+    },
+    {
+      "name": "Validate input",
+      "id": "a4febeb9-2eca-4fb2-a71c-0c69cbfdbff7",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ !!(/^Bearer [^\\s]+$/i.test($json.headers.authorization || '') && $json.body && Object.keys($json.body).length === 4 && typeof $json.body.patch_id === 'string' && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test($json.body.patch_id) && ['approve','reject'].includes($json.body.decision) && typeof $json.body.base_sha256 === 'string' && /^[0-9a-f]{64}$/.test($json.body.base_sha256) && typeof $json.body.run_id === 'string' && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test($json.body.run_id)) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Send command",
+      "id": "1182787c-1c58-4b72-8e87-ef7cd2ee19cc",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        -100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://controller:8000/internal/runs/{{$json.body.run_id}}/review",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $json.headers.authorization }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ ({ patch_id: $json.body.patch_id, decision: $json.body.decision, base_sha256: $json.body.base_sha256 }) }}",
+        "options": {
+          "timeout": 5000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cascadeHost",
+          "name": "Cascade controller access"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "name": "Return result",
+      "id": "a523c201-7c4e-4db1-8f06-2d68eb4c2458",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        720,
+        -180
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.body }}",
+        "options": {
+          "responseCode": "={{ $json.statusCode }}"
+        }
+      }
+    },
+    {
+      "name": "Controller unavailable",
+      "id": "032b9fef-7a3a-4bf9-94f5-ed98e0eb52b8",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        720,
+        -40
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"error\":\"controller_unavailable\"}",
+        "options": {
+          "responseCode": 502
+        }
+      }
+    },
+    {
+      "name": "Invalid command",
+      "id": "a839a925-5533-40ed-b565-cc8eed6d8c0d",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        720,
+        120
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"error\":\"invalid_command_or_missing_owner_token\"}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receive command": {
+      "main": [
+        [
+          {
+            "node": "Validate input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate input": {
+      "main": [
+        [
+          {
+            "node": "Send command",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Invalid command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send command": {
+      "main": [
+        [
+          {
+            "node": "Return result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Controller unavailable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "versionId": "b686ccba-1aa7-4759-8759-cdc03212a8b0"
+}
