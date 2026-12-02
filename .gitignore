@@ -1,0 +1,26 @@
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+
+# Local environment files and secrets — never commit API keys.
+.env
+.env.*
+!.env.example
+# Dependencies, caches and test output.
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage/
+test-results/
+dist/
+build/
+.next/
+.vercel/
+# Office lock files.
+~$*

@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "source": {
+    "frames": [
+      "mood-board-1.jpg",
+      "mood-board-4.jpg",
+      "mood-board-7.jpg"
+    ],
+    "method": "Representative grayscale colors from 12-color frame quantization. Accent, legibility, type and motion values are implementation decisions."
+  },
+  "color": {
+    "canvas": "#000000",
+    "panel": "#0E0E0E",
+    "raised": "#1B1C1C",
+    "construction": "#3E3F40",
+    "gutter": "#CDCCCD",
+    "text": "#F2F2F0",
+    "secondary": "#A6A7A9",
+    "selection": "#536DFF",
+    "confirmed": "#9EC59F",
+    "hypothesis": "#C1A5DC",
+    "warning": "#F2C98E"
+  },
+  "font": {
+    "body": "Inter, sans-serif",
+    "data": "IBM Plex Mono, monospace",
+    "editorial": "Instrument Serif, Georgia, serif"
+  },
+  "typePx": {
+    "metadata": 12,
+    "body": 16,
+    "section": 22,
+    "title": 36
+  },
+  "spacePx": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "radiusPx": {
+    "panel": 14,
+    "node": 8
+  },
+  "borderPx": {
+    "card": 1,
+    "connector": 1,
+    "selected": 2
+  },
+  "shadow": "none",
+  "motion": {
+    "focusMs": 220,
+    "eventMs": 160,
+    "easing": "cubic-bezier(0.2, 0, 0, 1)",
+    "reducedMs": 0
+  },
+  "layout": {
+    "evidenceWidthPx": 384,
+    "narrowBreakpointPx": 800,
+    "gutterPx": 12
+  },
+  "diagram": {
+    "problem": "rounded rectangle",
+    "solution": "rectangle with inset left rule",
+    "convergence": "joined incoming lines and a labeled junction",
+    "inactiveEdge": "solid",
+    "proposedEdge": "dashed"
+  }
+}
