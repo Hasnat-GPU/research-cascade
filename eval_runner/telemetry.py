@@ -84,3 +84,24 @@ def postgres_sink(connect):
         except psycopg.OperationalError as error:
             raise ConnectionError("Telemetry database unavailable") from error
     return deliver
+
+def project_batch(source, sink, queue, run_id, after=0, limit=100):
+    """Project a page of committed host events. Re-reading a page is safe."""
+    if after < 0 or not 1 <= limit <= 1000:
+        raise ValueError("Invalid event page")
+    with source() as db:
+        events = db.execute(
+            """SELECT seq,kind,payload FROM research.events
+               WHERE run_id=%s AND seq>%s ORDER BY seq LIMIT %s""",
+            (run_id, after, limit),
+        ).fetchall()
+    models = {"case.scored": EvalScorecard, "usage.logged": UsageCreditEvent}
+    cursor = after
+    for seq, kind, payload in events:
+        if kind in models:
+            record = models[kind].model_validate(payload)
+            if str(record.run_id) != str(run_id):
+                raise ValueError("Telemetry run mismatch")
+            queue.enqueue(record)
+        cursor = seq
+    return cursor, queue.drain(sink, limit=limit)

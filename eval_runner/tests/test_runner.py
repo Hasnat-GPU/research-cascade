@@ -63,3 +63,29 @@ def test_postgres_projection_replays_safely():
     with psycopg.connect(dsn) as db:
         assert db.execute("SELECT COUNT(*) FROM research.scorecards WHERE run_id=%s", (run,)).fetchone() == (1,)
         assert db.execute("SELECT COUNT(*) FROM research.usage_events WHERE run_id=%s", (run,)).fetchone() == (1,)
+
+def test_project_committed_events_filters_and_resumes(tmp_path):
+    from contextlib import contextmanager
+    from eval_runner.telemetry import project_batch
+    run = uuid4()
+    key = "market-survey"
+    result = score(run, key, 0, load_cases()[key].expected)
+    events = [(1, "report.ready", {"private": "source text"}), (2, "case.scored", result.model_dump(mode="json"))]
+
+    @contextmanager
+    def source():
+        class Rows:
+            def execute(self, query, args):
+                self.rows = [row for row in events if row[0] > args[1]][:args[2]]
+                return self
+            def fetchall(self):
+                return self.rows
+        yield Rows()
+
+    queue = Outbox(tmp_path / "events.db")
+    deliveries = []
+    sink = lambda *args: deliveries.append(args)
+    assert project_batch(source, sink, queue, run) == (2, 0)
+    assert project_batch(source, sink, queue, run, after=2) == (2, 0)
+    assert project_batch(source, sink, queue, run) == (2, 0)
+    assert len(deliveries) == 1 and deliveries[0][1] == "case.scored"
