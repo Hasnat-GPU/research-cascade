@@ -1,0 +1,108 @@
+# Local, disposable full stack for the research milestone. Every secret below is a
+# throwaway value for this machine only (like the Supabase CLI's demo keys).
+# Start:  docker compose -f demo/local/compose.yaml up -d --build --wait
+# Remove: docker compose -f demo/local/compose.yaml down -v
+name: research-cascade-local
+
+x-jwt-secret: &jwt-secret local-only-research-cascade-jwt-secret-0001
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: local-only
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/00-roles.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 1s
+      retries: 60
+
+  auth:
+    image: supabase/gotrue:v2.158.1
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: "9999"
+      API_EXTERNAL_URL: http://127.0.0.1:54321/auth/v1
+      GOTRUE_SITE_URL: http://127.0.0.1:3170
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://postgres:local-only@db:5432/postgres?search_path=auth
+      GOTRUE_JWT_SECRET: *jwt-secret
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_EXP: "3600"
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_JWT_ADMIN_ROLES: service_role
+      GOTRUE_DISABLE_SIGNUP: "false"
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      GOTRUE_MAILER_AUTOCONFIRM: "true"
+      GOTRUE_EXTERNAL_PHONE_ENABLED: "false"
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:9999/health"]
+      interval: 1s
+      retries: 90
+
+  migrate:
+    image: postgres:16
+    depends_on:
+      auth: {condition: service_healthy}
+    environment:
+      PGPASSWORD: local-only
+    volumes:
+      - ../../contracts/db_schema.sql:/schema.sql:ro
+    entrypoint: ["sh", "-c"]
+    command:
+      - >-
+        psql -h db -U postgres -tAc "select to_regnamespace('research')" | grep -q research
+        || psql -h db -U postgres -v ON_ERROR_STOP=1 -f /schema.sql
+
+  rest:
+    image: postgrest/postgrest:v12.2.0
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    environment:
+      PGRST_DB_URI: postgres://authenticator:local-only@db:5432/postgres
+      PGRST_DB_SCHEMAS: research
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: *jwt-secret
+      PGRST_DB_USE_LEGACY_GUCS: "false"
+
+  gateway:
+    image: python:3.12-slim
+    depends_on: [auth, rest]
+    volumes:
+      - ./gateway.py:/gateway.py:ro
+    command: ["python", "-u", "/gateway.py"]
+    ports:
+      - "127.0.0.1:54321:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/auth/v1/health')"]
+      interval: 1s
+      retries: 60
+
+  host:
+    image: research-cascade-local
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      gateway: {condition: service_healthy}
+    working_dir: /repo
+    volumes:
+      - ../..:/repo:ro
+    environment:
+      HOST_DSN: postgresql://postgres:local-only@db:5432/postgres
+      HOST_CREDENTIAL: local-only-host-credential-0001
+      SUPABASE_URL: http://gateway:8000
+      SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6ImxvY2FsLXJlc2VhcmNoLWNhc2NhZGUiLCJpYXQiOjE3NjQ2MzM2MDAsImV4cCI6MjA3OTk5MzYwMH0.Qa5wWx94Q9KzD4b8NPClYf2Iw60XfqXPDvVp4fEaK9c
+      RESEARCH_MODELS: fixture
+      PYTHONUNBUFFERED: "1"
+    command: ["python", "-m", "demo.host"]
+    ports:
+      - "127.0.0.1:8787:8787"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8787/health')"]
+      interval: 1s
+      retries: 60

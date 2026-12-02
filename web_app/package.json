@@ -10,7 +10,9 @@
     "start": "next start",
     "pretest": "npm run schema",
     "test": "vitest run tests/events.test.ts",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "dev:local": "npm run schema && node scripts/dev-local.mjs",
+    "e2e:local": "playwright test -c playwright.local.config.ts"
   },
   "dependencies": {
     "next": "16.4.6",

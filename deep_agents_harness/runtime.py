@@ -159,8 +159,8 @@ class Task:
             with self.host.sql() as cur:
                 lock(cur)
                 cur.execute("UPDATE operation_journal SET state='unknown', record=%s::jsonb WHERE run_id=%s AND operation_id=%s",
-                            (json.dumps(dict(reason=f"{name.split('/')[0]} unavailable")),self.run,identifier))
-            raise Unavailable(f"{name.split('/')[0]} unavailable") from None
+                            (json.dumps(dict(reason=f"{name.split('/')[0]} call failed; outcome unknown")),self.run,identifier))
+            raise Unavailable(f"{name.split('/')[0]} call failed; outcome unknown; this result is incomplete") from None
         with self.host.sql() as cur:
             lock(cur)
             if persist:

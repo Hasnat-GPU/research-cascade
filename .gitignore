@@ -24,3 +24,7 @@ build/
 .vercel/
 # Office lock files.
 ~$*
+
+# Local full-stack test state (synthetic researchers, latest run ID).
+.local-stack/
+*.tsbuildinfo

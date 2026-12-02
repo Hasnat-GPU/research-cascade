@@ -13,6 +13,13 @@ import {
 } from "../lib/events";
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL,
   key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const runPattern =
+  /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
+// The address bar keeps the live view and run, so a page refresh recovers both.
+function remember(run?: string) {
+  const query = run === undefined ? "" : "?view=live" + (run ? "&run=" + run : "");
+  window.history.replaceState(null, "", window.location.pathname + query);
+}
 export default function Page() {
   const [client, setClient] = useState<SupabaseClient>(),
     [session, setSession] = useState<Session | null>(null),
@@ -26,6 +33,15 @@ export default function Page() {
   const [illustration, setIllustration] = useState(false);
   const [cursor, setCursor] = useState(0),
     [fileIssue, setFileIssue] = useState("");
+  const [initialRun, setInitialRun] = useState("");
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("view") === "live") {
+      setLive(true);
+      if (runPattern.test(params.get("run") ?? ""))
+        setInitialRun(params.get("run")!);
+    }
+  }, []);
   useEffect(() => {
     let active = true;
     async function loadRecording() {
@@ -72,7 +88,13 @@ export default function Page() {
     <main>
       <div className="bar">
         <b>Research Cascade</b>
-        <button onClick={() => setLive(!live)}>
+        <button
+          onClick={() => {
+            remember(live ? undefined : "");
+            setInitialRun("");
+            setLive(!live);
+          }}
+        >
           {live ? "Open recorded replay" : "Open live workspace"}
         </button>
       </div>
@@ -143,6 +165,7 @@ export default function Page() {
             key={session.user.id}
             client={client}
             token={session.access_token}
+            initialRun={initialRun}
           />
         </>
       ) : (
@@ -176,11 +199,14 @@ export default function Page() {
 function Workspace({
   client,
   token,
+  initialRun,
 }: {
   client: SupabaseClient;
   token: string;
+  initialRun: string;
 }) {
-  const [run, setRun] = useState(""),
+  const [run, setRun] = useState(initialRun),
+    [denied, setDenied] = useState(false),
     [workspace, setWorkspace] = useState(""),
     [prompt, setPrompt] = useState(question),
     [error, setError] = useState(""),
@@ -216,6 +242,7 @@ function Workspace({
         return;
       }
       setWorkspace(w.data.workspace_id);
+      if (initialRun) return;
       const recent = await client
         .schema("research")
         .from("runs")
@@ -230,9 +257,11 @@ function Workspace({
     return () => {
       active = false;
     };
-  }, [client]);
+  }, [client, initialRun]);
   useEffect(() => {
     if (!run) return;
+    remember(run);
+    setDenied(false);
     let active = true,
       busy = false,
       cursor = 0,
@@ -249,8 +278,14 @@ function Workspace({
           setRows(ordered);
           setConnection("");
         }
-      } catch {
-        if (active) setConnection("Event connection interrupted. Retrying…");
+      } catch (e) {
+        if (!active) return;
+        if (String(e).includes("(404)")) {
+          // The controller answers 404 for a run that is missing or owned by someone else.
+          active = false;
+          clearInterval(timer);
+          setDenied(true);
+        } else setConnection("Event connection interrupted. Retrying…");
       } finally {
         busy = false;
       }
@@ -322,7 +357,13 @@ function Workspace({
         <button disabled={!workspace}>Start investigation</button>
       </form>
       <p role="status">{error || connection}</p>
-      {run && (
+      {run && denied && (
+        <p role="alert">
+          Run {run} is unavailable: it does not exist or belongs to another
+          researcher.
+        </p>
+      )}
+      {run && !denied && (
         <>
           <button
             onClick={() => {

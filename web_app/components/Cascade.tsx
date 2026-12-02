@@ -127,6 +127,28 @@ export function Cascade({
   const current = nodes.find((n) => n.node_id === selected) ?? nodes[0],
     edges = rows.filter((r) => r.kind === "edge.add");
   const state = rows.findLast((r) => r.kind === "run.state")?.payload;
+  const mode = String(
+    rows.find((r) => r.kind === "run.state")?.payload.reason ?? "",
+  );
+  const finished = ["completed", "failed", "cancelled"].includes(state?.state);
+  const unresolved = [
+    ...nodes
+      .filter(
+        (n) =>
+          ["open_frontier", "budget_frontier"].includes(n.status) ||
+          (n.status === "unmined" && /^Retrieval failed/.test(n.reason)),
+      )
+      .map(
+        (n) =>
+          n.question_or_approach +
+          " (" +
+          (n.status === "unmined" ? "retrieval failed" : n.status.replaceAll("_", " ")) +
+          ")",
+      ),
+    ...rows
+      .filter((r) => r.kind === "report.ready")
+      .flatMap((r) => r.payload.missing as string[]),
+  ].filter((item, i, all) => all.indexOf(item) === i);
   const back = () =>
     document.getElementById("node-" + current?.node_id)?.focus();
   return (
@@ -138,18 +160,27 @@ export function Cascade({
             ? recording
               ? "RECORDED REPLAY · LOCAL RUN"
               : "RECORDED REPLAY · SYNTHETIC ILLUSTRATION"
-            : rows.some(
-                  (r) =>
-                    r.kind === "run.state" &&
-                    /recorded|fixture|replay/i.test(r.payload.reason),
-                )
+            : /recorded|replay/i.test(mode)
               ? "CONNECTED WORKSPACE / RECORDED REPLAY"
-              : "CONNECTED WORKSPACE"}
+              : /fixture/i.test(mode)
+                ? "CONNECTED WORKSPACE / NEW RUN · FIXTURE MODELS, NOT LIVE INFERENCE"
+                : mode
+                  ? "CONNECTED WORKSPACE / NEW RUN · LIVE INFERENCE"
+                  : "CONNECTED WORKSPACE"}
         </small>
         <h1>{nodes[0]?.question_or_approach ?? "Research investigation"}</h1>
+        {!fixture && rows[0] && (
+          <small data-testid="run-id">Run {rows[0].run_id}</small>
+        )}
         <p role="status">
-          {state?.state ?? "Awaiting projection"} · {state?.reason}
+          {state?.state ?? "Awaiting projection"}
+          {!finished && state?.reason && " · " + state.reason}
         </p>
+        {finished && (
+          <p data-testid="stop-reason">
+            <b>Stop reason</b> {state?.reason}
+          </p>
+        )}
         <small>
           {12 - nodes.length} node slots remaining · Paper reservations{" "}
           {fixture && !recording ? "9 of 10 remaining (fixture)" : "unreported"}{" "}
@@ -273,6 +304,16 @@ export function Cascade({
             </div>
           </details>
         ))}
+      {unresolved.length > 0 && (
+        <section className="panel" aria-label="Unresolved questions">
+          <h2>Unresolved questions</h2>
+          <ul>
+            {unresolved.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section className="panel">
         <h2>Run activity</h2>
         {fixture &&
