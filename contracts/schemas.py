@@ -1,9 +1,22 @@
 """Version-one research records. JSON is the interchange format across workers."""
+import re
+from collections.abc import Mapping
 from decimal import Decimal
-from typing import Annotated, Literal
+from types import MappingProxyType
+from typing import Annotated, Any, Literal
 from uuid import UUID
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, HttpUrl, StringConstraints, model_validator
+from pydantic import (
+    AwareDatetime,
+    BaseModel,
+    ConfigDict,
+    Field,
+    HttpUrl,
+    StringConstraints,
+    field_serializer,
+    field_validator,
+    model_validator,
+)
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=16000)]
 Key = Annotated[str, StringConstraints(pattern=r"^[a-z0-9][a-z0-9_-]{0,95}$")]
@@ -152,3 +165,94 @@ class UsageCreditEvent(Record):
         if self.cached_tokens is not None and self.cached_tokens > self.input_tokens:
             raise ValueError("Cached tokens must be included in total input")
         return self
+
+
+# --- Run evidence index and reviewer verdicts --------------------------------
+# Definitions only. openshell_bridge builds the index, the trusted reviewer path
+# produces verdicts, grounding_verifier and deep_agents_harness read both.
+
+_ANCHOR_PARTS = re.compile(r"\[([a-z0-9][a-z0-9_-]{0,95}):([a-z0-9][a-z0-9_-]{0,95})\]")
+
+
+class IndexedChunk(Record):
+    """One parsed passage, as stored for one run (table `chunks`)."""
+
+    doc_id: str
+    chunk_id: str
+    page_num: int
+    evidence: str
+
+
+class RunIndex(Record):
+    """The frozen evidence index of exactly one run.
+
+    documents maps doc_id -> content_sha256 of the stored source bytes.
+    chunks maps (doc_id, chunk_id) -> IndexedChunk. It also accepts a list of
+    chunks, and on the JSON wire it is a list, because JSON keys must be strings.
+    """
+
+    run_id: str
+    documents: Mapping[str, str]
+    chunks: Mapping[tuple[str, str], IndexedChunk]
+
+    @field_validator("chunks", mode="before")
+    @classmethod
+    def _chunks_from_list(cls, value: Any) -> Any:
+        if isinstance(value, (list, tuple)):
+            items = [IndexedChunk.model_validate(c) for c in value]
+            keyed = {(c.doc_id, c.chunk_id): c for c in items}
+            if len(keyed) != len(items):
+                raise ValueError("Duplicate chunk in run index")
+            return keyed
+        return value
+
+    @field_validator("documents", "chunks", mode="after")
+    @classmethod
+    def _freeze(cls, value: Mapping) -> Mapping:
+        return MappingProxyType(dict(value))
+
+    @model_validator(mode="after")
+    def check_chunks(self):
+        for key, chunk in self.chunks.items():
+            if key != (chunk.doc_id, chunk.chunk_id):
+                raise ValueError(f"Chunk key {key} does not match {chunk.doc_id}:{chunk.chunk_id}")
+            if chunk.doc_id not in self.documents:
+                raise ValueError(f"chunk {chunk.doc_id}:{chunk.chunk_id} has no document in run {self.run_id}")
+        return self
+
+    @field_serializer("documents")
+    def _documents_out(self, value: Mapping[str, str]) -> dict[str, str]:
+        return dict(value)
+
+    @field_serializer("chunks")
+    def _chunks_out(self, value: Mapping[tuple[str, str], IndexedChunk]) -> list[IndexedChunk]:
+        return list(value.values())
+
+    def resolve(self, anchor: str) -> IndexedChunk | None:
+        """Return the passage an anchor points to in this run, or None."""
+        match = _ANCHOR_PARTS.fullmatch(anchor)
+        return self.chunks.get((match.group(1), match.group(2))) if match else None
+
+
+class ReviewerVerdict(Record):
+    """A trusted reviewer's support decision, bound to what was reviewed.
+
+    It counts only when run, exact claim text, anchors and source hashes all
+    equal the claim being checked. Any difference means it reviewed something else.
+    """
+
+    run_id: str
+    claim_text: str
+    anchors: tuple[str, ...]
+    source_sha256: Mapping[str, str]
+    verdict: Literal["confirmed", "refuted"]
+    reviewer_id: str = ""
+
+    @field_validator("source_sha256", mode="after")
+    @classmethod
+    def _freeze(cls, value: Mapping) -> Mapping:
+        return MappingProxyType(dict(value))
+
+    @field_serializer("source_sha256")
+    def _hashes_out(self, value: Mapping[str, str]) -> dict[str, str]:
+        return dict(value)
