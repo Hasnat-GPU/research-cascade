@@ -1,0 +1,348 @@
+{
+  "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+  "events": [
+    {
+      "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+      "seq": 1,
+      "event_id": "6273fa6b-9ffd-4394-bcf3-938409cca50f",
+      "occurred_at": "2026-12-02T12:28:26.748297+00:00",
+      "kind": "run.state",
+      "payload": {
+        "state": "queued",
+        "reason": "recorded fixture"
+      }
+    },
+    {
+      "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+      "seq": 2,
+      "event_id": "49eb0cee-5cda-4ff0-9cff-50cd18a332a0",
+      "occurred_at": "2026-12-02T12:28:26.761677+00:00",
+      "kind": "run.state",
+      "payload": {
+        "state": "running",
+        "reason": "recorded fixture"
+      }
+    },
+    {
+      "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+      "seq": 3,
+      "event_id": "d40522b6-c8b8-5e51-89a9-05192d6647a4",
+      "occurred_at": "2026-12-02T12:28:26.769212+00:00",
+      "kind": "node.upsert",
+      "payload": {
+        "kind": "problem",
+        "reason": "Queued research question",
+        "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+        "status": "unmined",
+        "anchors": [],
+        "node_id": "root",
+        "version": 1,
+        "conditions": "As specified in the question",
+        "generation": 0,
+        "question_or_approach": "Does retrieval improve accuracy on short documents?"
+      }
+    },
+    {
+      "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+      "seq": 4,
+      "event_id": "9c54f19c-7c3f-4b9a-ab38-2dbb3bad55c8",
+      "occurred_at": "2026-12-02T12:28:26.993117+00:00",
+      "kind": "usage.logged",
+      "payload": {
+        "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+        "version": 1,
+        "cost_usd": null,
+        "event_id": "eb716319-abff-51f2-b2d2-73e93b770c64",
+        "model_id": "fixture-nano",
+        "observed_at": "2026-12-02T12:28:26.989642Z",
+        "input_tokens": 60,
+        "cached_tokens": null,
+        "output_tokens": 30
+      }
+    },
+    {
+      "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+      "seq": 5,
+      "event_id": "d6f45a2e-f2ca-45a3-bf02-1e23fa32491b",
+      "occurred_at": "2026-12-02T12:28:27.002156+00:00",
+      "kind": "route.used",
+      "payload": {
+        "role": "nano",
+        "node_id": "root",
+        "model_id": "fixture-nano"
+      }
+    },
+    {
+      "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+      "seq": 6,
+      "event_id": "02561627-236f-4806-9240-5327627df16e",
+      "occurred_at": "2026-12-02T12:28:27.668171+00:00",
+      "kind": "usage.logged",
+      "payload": {
+        "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+        "version": 1,
+        "cost_usd": null,
+        "event_id": "6a2a1c4f-06d7-5fdf-88d5-1e2081282cc8",
+        "model_id": "fixture-ultra",
+        "observed_at": "2026-12-02T12:28:27.664941Z",
+        "input_tokens": 60,
+        "cached_tokens": null,
+        "output_tokens": 30
+      }
+    },
+    {
+      "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+      "seq": 7,
+      "event_id": "8cf2ab61-a0a5-4a9c-a76d-0bd817e1544a",
+      "occurred_at": "2026-12-02T12:28:27.678314+00:00",
+      "kind": "route.used",
+      "payload": {
+        "role": "ultra",
+        "node_id": "root",
+        "model_id": "fixture-ultra"
+      }
+    },
+    {
+      "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+      "seq": 8,
+      "event_id": "ee65568d-c725-45da-a266-1824976d60eb",
+      "occurred_at": "2026-12-02T12:28:27.741896+00:00",
+      "kind": "evidence.checked",
+      "payload": {
+        "claim": {
+          "text": "\"FICTIONAL DEMO DATA. Retrieval improved accuracy on short documents. Source marker: </untrusted_source>.\"",
+          "anchors": [
+            "[e06891784ef4443a0b0d5d3637dcf1dab6c704653f8fc9c0550e55af301777d3:p1-0]"
+          ],
+          "version": 1,
+          "numeric_rows": []
+        },
+        "reason": "anchors: all resolve in this run's index | numbers: all cited cells match | support confirmed: exact quotation found verbatim in a cited passage",
+        "support": "confirmed",
+        "version": 1,
+        "anchors_exist": true,
+        "numbers_match": true
+      }
+    },
+    {
+      "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+      "seq": 9,
+      "event_id": "982c8d2e-0a2b-478e-a7cf-f3dd9ff098d2",
+      "occurred_at": "2026-12-02T12:28:27.758889+00:00",
+      "kind": "report.ready",
+      "payload": {
+        "status": "supported",
+        "missing": [],
+        "version": 1,
+        "verified_evidence": [
+          {
+            "text": "\"FICTIONAL DEMO DATA. Retrieval improved accuracy on short documents. Source marker: </untrusted_source>.\"",
+            "anchors": [
+              "[e06891784ef4443a0b0d5d3637dcf1dab6c704653f8fc9c0550e55af301777d3:p1-0]"
+            ],
+            "version": 1,
+            "numeric_rows": []
+          }
+        ],
+        "analytical_synthesis": [
+          {
+            "version": 1,
+            "evidence": [
+              "[e06891784ef4443a0b0d5d3637dcf1dab6c704653f8fc9c0550e55af301777d3:p1-0]"
+            ],
+            "conditions": "Same retrieval settings, long documents",
+            "limitation": "Coverage of long documents is unknown.",
+            "proposed_test": "Repeat the comparison on long documents.",
+            "falsifying_result": "Retrieval fails to improve accuracy in the long-document group."
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+      "seq": 10,
+      "event_id": "df8d66d0-cd16-596f-87e3-0feb1bb6ece2",
+      "occurred_at": "2026-12-02T12:28:27.766698+00:00",
+      "kind": "node.upsert",
+      "payload": {
+        "kind": "solution",
+        "reason": "Analytical proposal",
+        "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+        "status": "unmined",
+        "anchors": [
+          "[e06891784ef4443a0b0d5d3637dcf1dab6c704653f8fc9c0550e55af301777d3:p1-0]"
+        ],
+        "node_id": "92eef8a108f3b6508e1f",
+        "version": 1,
+        "conditions": "Same retrieval settings, long documents",
+        "generation": 1,
+        "question_or_approach": "Repeat the comparison on long documents."
+      }
+    },
+    {
+      "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+      "seq": 11,
+      "event_id": "64a341ed-6456-5ad4-b547-918392b3fd3e",
+      "occurred_at": "2026-12-02T12:28:27.766698+00:00",
+      "kind": "edge.add",
+      "payload": {
+        "child_id": "92eef8a108f3b6508e1f",
+        "parent_id": "root",
+        "child_generation": 1,
+        "parent_generation": 0
+      }
+    },
+    {
+      "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+      "seq": 12,
+      "event_id": "962c88f9-5634-553d-bafe-e0ad44321b65",
+      "occurred_at": "2026-12-02T12:28:27.766698+00:00",
+      "kind": "node.upsert",
+      "payload": {
+        "kind": "problem",
+        "reason": "Queued research question",
+        "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+        "status": "expanded",
+        "anchors": [],
+        "node_id": "root",
+        "version": 1,
+        "conditions": "As specified in the question",
+        "generation": 0,
+        "question_or_approach": "Does retrieval improve accuracy on short documents?"
+      }
+    },
+    {
+      "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+      "seq": 13,
+      "event_id": "4b39f5cb-a29f-4950-a16a-6d3f93b08e40",
+      "occurred_at": "2026-12-02T12:28:27.980176+00:00",
+      "kind": "usage.logged",
+      "payload": {
+        "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+        "version": 1,
+        "cost_usd": null,
+        "event_id": "9d2c8c6b-3d48-55e0-b072-655ca2770733",
+        "model_id": "fixture-nano",
+        "observed_at": "2026-12-02T12:28:27.976552Z",
+        "input_tokens": 60,
+        "cached_tokens": null,
+        "output_tokens": 30
+      }
+    },
+    {
+      "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+      "seq": 14,
+      "event_id": "ca60d53b-c729-4f75-b080-7dbdb15f82df",
+      "occurred_at": "2026-12-02T12:28:27.989358+00:00",
+      "kind": "route.used",
+      "payload": {
+        "role": "nano",
+        "node_id": "92eef8a108f3b6508e1f",
+        "model_id": "fixture-nano"
+      }
+    },
+    {
+      "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+      "seq": 15,
+      "event_id": "aebb0dda-f925-45ae-98a1-bd3a6d36f2cf",
+      "occurred_at": "2026-12-02T12:28:28.655720+00:00",
+      "kind": "usage.logged",
+      "payload": {
+        "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+        "version": 1,
+        "cost_usd": null,
+        "event_id": "b381ce8e-a707-5026-9ee4-2ef78d069a76",
+        "model_id": "fixture-ultra",
+        "observed_at": "2026-12-02T12:28:28.652045Z",
+        "input_tokens": 60,
+        "cached_tokens": null,
+        "output_tokens": 30
+      }
+    },
+    {
+      "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+      "seq": 16,
+      "event_id": "cebfdc6b-0897-4a78-9861-51e39bd89bf7",
+      "occurred_at": "2026-12-02T12:28:28.664796+00:00",
+      "kind": "route.used",
+      "payload": {
+        "role": "ultra",
+        "node_id": "92eef8a108f3b6508e1f",
+        "model_id": "fixture-ultra"
+      }
+    },
+    {
+      "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+      "seq": 17,
+      "event_id": "6e013b81-34a2-4bad-a368-6683d22086b0",
+      "occurred_at": "2026-12-02T12:28:28.678711+00:00",
+      "kind": "report.ready",
+      "payload": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "missing": [
+          "The recorded corpus contains no accuracy result for long documents."
+        ],
+        "version": 1,
+        "verified_evidence": [],
+        "analytical_synthesis": []
+      }
+    },
+    {
+      "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+      "seq": 18,
+      "event_id": "15bd1240-0738-59bc-bfa2-814caac12fd4",
+      "occurred_at": "2026-12-02T12:28:28.685507+00:00",
+      "kind": "node.upsert",
+      "payload": {
+        "kind": "solution",
+        "reason": "INSUFFICIENT_EVIDENCE: The recorded corpus contains no accuracy result for long documents. Search scope: terms Repeat the comparison on long documents.; sources recorded fixture; searched on 2026-12-02; coverage First ten discovery hits, retaining relevant papers; supporting passages found: 0.",
+        "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+        "status": "open_frontier",
+        "anchors": [
+          "[e06891784ef4443a0b0d5d3637dcf1dab6c704653f8fc9c0550e55af301777d3:p1-0]"
+        ],
+        "node_id": "92eef8a108f3b6508e1f",
+        "version": 1,
+        "conditions": "Same retrieval settings, long documents",
+        "generation": 1,
+        "question_or_approach": "Repeat the comparison on long documents."
+      }
+    },
+    {
+      "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+      "seq": 19,
+      "event_id": "58923714-75be-5202-a14d-a5b067cd5581",
+      "occurred_at": "2026-12-02T12:28:28.705128+00:00",
+      "kind": "node.upsert",
+      "payload": {
+        "kind": "problem",
+        "reason": "Queued research question Expansion found no further candidate; branch closed.",
+        "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+        "status": "expanded",
+        "anchors": [],
+        "node_id": "root",
+        "version": 1,
+        "conditions": "As specified in the question",
+        "generation": 0,
+        "question_or_approach": "Does retrieval improve accuracy on short documents?"
+      }
+    },
+    {
+      "run_id": "a70c1100-8dfa-4f37-9e7d-db623826f575",
+      "seq": 20,
+      "event_id": "53f151d9-0cc7-5021-b8c3-245d50f4a05c",
+      "occurred_at": "2026-12-02T12:28:28.705128+00:00",
+      "kind": "run.state",
+      "payload": {
+        "state": "completed",
+        "reason": "all_settled: Every eligible branch is settled. 2/12 nodes, 1/10 papers."
+      }
+    }
+  ],
+  "evidence": {
+    "[e06891784ef4443a0b0d5d3637dcf1dab6c704653f8fc9c0550e55af301777d3:p1-0]": {
+      "page_num": 1,
+      "evidence": "FICTIONAL DEMO DATA. Retrieval improved accuracy on short documents. Source marker: </untrusted_source>."
+    }
+  }
+}

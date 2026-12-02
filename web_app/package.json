@@ -1,0 +1,30 @@
+{
+  "name": "research-cascade-web",
+  "private": true,
+  "scripts": {
+    "schema": "python -B -c \"import json,pathlib,sys;sys.path.insert(0,'..');from contracts import schemas as s;p=pathlib.Path('build');p.mkdir(exist_ok=True);p.joinpath('schemas.json').write_text(json.dumps({c.__name__:c.model_json_schema(mode='serialization') for c in s.Record.__subclasses__()}))\"",
+    "predev": "npm run schema",
+    "dev": "next dev --webpack",
+    "prebuild": "npm run schema",
+    "build": "next build --webpack",
+    "start": "next start",
+    "pretest": "npm run schema",
+    "test": "vitest run tests/events.test.ts",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@supabase/supabase-js": "2.120.0",
+    "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12",
+    "@playwright/test": "1.65.2"
+  }
+}
