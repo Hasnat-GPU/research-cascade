@@ -1,0 +1,37 @@
+name: Publish browser demo
+on:
+  push:
+    branches: [milestone/live-research-run]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: research-pages
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'pydantic>=2,<3'
+      - run: npm ci
+        working-directory: web_app
+      - name: Export public recording
+        working-directory: web_app
+        env:
+          NEXT_PUBLIC_DEMO_ONLY: '1'
+        run: |
+          mv app/api "$RUNNER_TEMP/api"
+          echo "module.exports = { output: 'export', basePath: '/research-cascade' }" > next.config.js
+          npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web_app/out
+      - uses: actions/deploy-pages@v4

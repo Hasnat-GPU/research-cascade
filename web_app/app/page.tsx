@@ -36,7 +36,7 @@ export default function Page() {
   const [initialRun, setInitialRun] = useState("");
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.get("view") === "live") {
+    if (!process.env.NEXT_PUBLIC_DEMO_ONLY && params.get("view") === "live") {
       setLive(true);
       if (runPattern.test(params.get("run") ?? ""))
         setInitialRun(params.get("run")!);
@@ -45,7 +45,7 @@ export default function Page() {
   useEffect(() => {
     let active = true;
     async function loadRecording() {
-      const response = await fetch("/recorded-run.json", {
+      const response = await fetch("./recorded-run.json", {
         cache: "no-store",
         credentials: "omit",
       });
@@ -88,7 +88,7 @@ export default function Page() {
     <main>
       <div className="bar">
         <b>Research Cascade</b>
-        <button
+        {!process.env.NEXT_PUBLIC_DEMO_ONLY && <button
           onClick={() => {
             remember(live ? undefined : "");
             setInitialRun("");
@@ -96,7 +96,7 @@ export default function Page() {
           }}
         >
           {live ? "Open recorded replay" : "Open live workspace"}
-        </button>
+        </button>}
       </div>
       {!live && fileIssue && <p role="status">{fileIssue}</p>}
       {!live && recording && (

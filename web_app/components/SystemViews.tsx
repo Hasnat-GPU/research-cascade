@@ -1,6 +1,3 @@
-﻿import one from "../../mood-board-1.jpg";
-import four from "../../mood-board-4.jpg";
-import seven from "../../mood-board-7.jpg";
 export const systems = {
   "System context": [
     "Researcher selects a question",
@@ -41,11 +38,6 @@ export function SystemViews({ view }: { view: keyof typeof systems }) {
           <li key={x}>{x}</li>
         ))}
       </ol>
-      <div className="frames">
-        {[one, four, seven].map((x) => (
-          <img key={x.src} src={x.src} alt="" />
-        ))}
-      </div>
     </section>
   );
 }

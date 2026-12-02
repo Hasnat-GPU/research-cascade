@@ -23,6 +23,7 @@ import json
 import logging
 import os
 import re
+from pathlib import Path
 import threading
 from json import JSONDecodeError
 from socketserver import ThreadingMixIn
@@ -38,7 +39,7 @@ from deep_agents_harness.controller import Controller
 from deep_agents_harness.runtime import Worker
 from nemotron_router.capabilities import Capability, NebiusTransport
 from nemotron_router.router import Router
-from openshell_bridge import Bridge
+from openshell_bridge import Bridge, Transport
 from openshell_bridge.worker import PASSAGE, URL
 
 log = logging.getLogger("research-host")
@@ -155,11 +156,21 @@ class HostWorker(Worker):
             return True
 
 
+def live_bridge(env):
+    """The trusted launcher receives the policy path and runs one live worker."""
+    launcher = Path(env.get("OPENSHELL_WORKER_LAUNCHER", ""))
+    if not launcher.is_absolute() or not launcher.is_file() or not os.access(launcher, os.X_OK):
+        raise ValueError("Live research requires an executable absolute OPENSHELL_WORKER_LAUNCHER")
+    return Bridge(Transport(lambda policy: [str(launcher), str(policy)]))
+
+
 class Host:
     def __init__(self, connect, identity, mode, models, transport, bridge=None):
         self.controller = Controller(connect, identity, lambda *_: None, STRATEGY, mode=mode)
         self.models, self.transport = models, transport
-        self.bridge = bridge or Bridge()
+        if bridge is None and mode == LIVE_MODE:
+            bridge = live_bridge(os.environ)
+        self.bridge = bridge if bridge is not None else Bridge()
 
     def usage(self, operation, event):
         if event is None:

@@ -150,3 +150,16 @@ def test_browser_configuration_has_no_provider_key():
     assert len(browser_sources) > 5
     for path in browser_sources:
         assert "NEBIUS_" not in path.read_text(encoding="utf-8", errors="ignore").upper(), path
+
+
+def test_live_bridge_requires_explicit_launcher(tmp_path):
+    from demo.host import live_bridge
+
+    for value in ("", "relative-launcher", str(tmp_path / "missing")):
+        with pytest.raises(ValueError, match="OPENSHELL_WORKER_LAUNCHER"):
+            live_bridge({"OPENSHELL_WORKER_LAUNCHER": value})
+
+    launcher = tmp_path / "launcher"
+    launcher.touch(mode=0o700)
+    bridge = live_bridge({"OPENSHELL_WORKER_LAUNCHER": str(launcher)})
+    assert bridge.transport.launcher(bridge_module.POLICY) == [str(launcher), str(bridge_module.POLICY)]

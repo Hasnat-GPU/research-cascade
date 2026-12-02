@@ -3,66 +3,6 @@ import { Row, replayNext } from "../lib/events";
 import { Evidence, Sources } from "./Evidence";
 import { SystemViews, systems } from "./SystemViews";
 import { PatchReview } from "./PatchReview";
-function Connections({
-  nodes,
-  edges,
-  selected,
-  select,
-}: {
-  nodes: Row["payload"][];
-  edges: Row[];
-  selected: string;
-  select: (id: string) => void;
-}) {
-  const points = new Map<string, { x: number; y: number }>();
-  const generations = [0, 1, 2, 3].map((g) =>
-    nodes.filter((n) => n.generation === g),
-  );
-  const width = Math.max(1, ...nodes.map((n) => n.generation + 1)) * 155;
-  const height = Math.max(1, ...generations.map((group) => group.length)) * 54;
-  generations.forEach((group, g) =>
-    group.forEach((n, i) =>
-      points.set(n.node_id, {
-        x: g * 155 + 75,
-        y: ((i + 0.5) * height) / group.length,
-      }),
-    ),
-  );
-  return (
-    <svg
-      viewBox={`0 0 ${width} ${height}`}
-      className="diagram"
-      aria-label="Graph connections. Select a finding using the outline below."
-    >
-      {edges.map((r) => {
-        const a = points.get(r.payload.parent_id),
-          b = points.get(r.payload.child_id);
-        return (
-          a && b && <line key={r.seq} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
-        );
-      })}
-      {nodes.map((n) => {
-        const point = points.get(n.node_id)!;
-        return (
-          <g key={n.node_id} onClick={() => select(n.node_id)}>
-            <title>{n.question_or_approach}</title>
-            <rect
-              x={point.x - 59}
-              y={point.y - 15}
-              width="118"
-              height="30"
-              rx={n.kind === "problem" ? 8 : 0}
-              className={selected === n.node_id ? "selected" : ""}
-            />
-            <text x={point.x} y={point.y + 4} textAnchor="middle">
-              {String(n.node_id).slice(0, 16)}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
 function Assessment({
   payload: p,
   load,
@@ -204,12 +144,13 @@ export function Cascade({
         <div className="grid">
           <section className="panel">
             <h2>Research graph</h2>
-            <Connections
-              nodes={nodes}
-              edges={edges}
-              selected={current?.node_id}
-              select={select}
-            />
+            <figure className="quantum-example">
+              <a href="./quantum-cascade.png" target="_blank" rel="noreferrer" aria-label="Open full-size quantum cascade diagram">
+                <img src="./quantum-cascade.png" alt="The quantum example branches from one problem through a published solution to four new problems. Two branches later reach a shared problem." />
+              </a>
+              <figcaption>Quantum research example ? Red boxes are problems. Green boxes are solutions. Branches that meet share a problem.</figcaption>
+            </figure>
+            <h3>This run</h3>
             {[0, 1, 2, 3].map(
               (g) =>
                 nodes.some((n) => n.generation === g) && (

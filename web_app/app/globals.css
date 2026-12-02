@@ -18,8 +18,7 @@ main {
 }
 .bar,
 nav,
-.nodes,
-.frames {
+.nodes {
   display: flex;
   gap: 12px;
   align-items: center;
@@ -119,10 +118,6 @@ input {
   width: 100%;
   margin: 4px 0 12px;
 }
-.frames img {
-  width: 30%;
-  border-radius: 8px;
-}
 a {
   color: var(--color-confirmed);
 }
@@ -167,3 +162,4 @@ a {
 .diagram g {
   cursor: pointer;
 }
+.quantum-example { margin: 0 0 1.5rem; } .quantum-example img { width: 100%; height: auto; display: block; } .quantum-example figcaption { margin-top: .6rem; font-size: .9rem; }

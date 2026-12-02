@@ -1,11 +1,6 @@
 {
   "version": 1,
   "source": {
-    "frames": [
-      "mood-board-1.jpg",
-      "mood-board-4.jpg",
-      "mood-board-7.jpg"
-    ],
     "method": "Representative grayscale colors from 12-color frame quantization. Accent, legibility, type and motion values are implementation decisions."
   },
   "color": {
