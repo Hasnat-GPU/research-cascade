@@ -190,7 +190,7 @@ def _execute(repository: Repository, run_id: Any, operation_id: Any, request: di
     digest = hashlib.sha256(json.dumps(request, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     with repository.transaction(run_id) as tx:
         entry = tx.journal().get(op)
-        if entry is not None and entry.state in {"completed", "failed"} and entry.request_sha256 != digest:
+        if entry is not None and entry.request_sha256 != digest:
             raise OperationConflict(f"Operation {op} was already used with different content")
         if entry is None or entry.state in {"reserved", "unknown"}:
             # New work, or work claimed before an interruption: do it now.

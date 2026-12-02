@@ -298,14 +298,17 @@ def test_interrupted_mutation_rolls_back_and_retry_completes():
     assert created.node_id == "g1-a" and ("root", "g1-a") in repo.graph(run_id)[1]
 
 
-def test_operation_claimed_before_dispatch_is_completed_on_retry():
+@pytest.mark.parametrize("state", ["reserved", "unknown"])
+def test_mismatched_pending_operation_is_refused(state):
     repo, run_id = new_run()
     plant(repo, run_id)
     claimed = op("claimed")
     with repo.transaction(run_id) as tx:  # the harness journals the claim, then the worker dies
-        tx.put_journal(JournalEntry(claimed, "reserved", "0" * 64, {"kind": "claim"}))
-    advance(run_id, "root", [node(run_id, "g1-a", 1, "A")], claimed, repo)
-    assert repo.journal(run_id)[claimed].state == "completed"
+        tx.put_journal(JournalEntry(claimed, state, "0" * 64, {"kind": "claim"}))
+    with pytest.raises(OperationConflict):
+        advance(run_id, "root", [node(run_id, "g1-a", 1, "A")], claimed, repo)
+    assert repo.journal(run_id)[claimed].state == state
+    assert "g1-a" not in repo.graph(run_id)[0]
 
 
 def test_reused_operation_id_with_different_content_is_refused():
