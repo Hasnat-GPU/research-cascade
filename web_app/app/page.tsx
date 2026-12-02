@@ -26,9 +26,9 @@ export default function Page() {
   useEffect(() => {
     setWorkspace(!process.env.NEXT_PUBLIC_DEMO_ONLY && new URLSearchParams(location.search).get("view") === "live");
   }, []);
-  return workspace ? <Workspace /> : <Quantum />;
+  return workspace ? <WorkspaceEntry /> : <Quantum />;
 }
-function Workspace() {
+function WorkspaceEntry() {
   const [client, setClient] = useState<SupabaseClient>(),
     [session, setSession] = useState<Session | null>(null),
     [live, setLive] = useState(false),
